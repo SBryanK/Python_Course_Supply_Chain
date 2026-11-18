@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "tools" / "3_slides" / "ppt_maker" / "ppt-maker"
 sys.path.insert(0, str(SKILL / "scripts"))
 
-from pptkit import Deck, M, CW, FOOT_Y, rgb  # noqa: E402
+from pptkit import Deck, M, CW, rgb  # noqa: E402
 
 THEMES = json.loads((SKILL / "assets" / "themes.json").read_text())
 MONO = "DejaVu Sans Mono"
@@ -168,23 +168,11 @@ def slide(d, title, notes, seconds=60):
     return s, TOP
 
 
-def text_h(d, items, size, w, gap=8):
-    return sum(d._text_h(t, size, w) + gap / 72 for t in items)
-
-
 def para(d, s, x, y, w, text, size=BODY, color=NAVY, name="para"):
     """One plain paragraph; **stars** mark bold. Returns the y below it."""
     h = d._text_h(text, size, w) + 0.05
     d.text(s, x, y, w, h, text, size=size, color=color, name=name)
     return y + h + 0.12
-
-
-def bullets(d, s, x, y, w, items, size=BODY, gap=8, name="bullets"):
-    """Bullet list, one line or two per item. Returns the y below it."""
-    lines = ["•  " + t for t in items]
-    h = text_h(d, lines, size, w, gap) + 0.05
-    d.text(s, x, y, w, h, [{"text": t, "after": gap} for t in lines], size=size, color=NAVY, name=name)
-    return y + h + 0.1
 
 
 def box(d, s, x, y, w, text, size=17):
@@ -284,7 +272,7 @@ def route_map(d, s, text, highlight=None, done=None):
     done = d.session if done is None else done
     import math
     pts = [(1.0 + i * (SLIDE_W - 2.0) / 9, 5.45 + 0.42 * math.sin(i * 0.95)) for i in range(10)]
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:], strict=False):
         d.line(s, x1, y1, x2, y2, color=SKY, width=2.5, dash=True)
     for i, (x, y) in enumerate(pts, 1):
         if i == highlight:

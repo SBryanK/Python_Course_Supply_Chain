@@ -29,7 +29,7 @@ This file tells a builder (a person or an AI) exactly what to make. Read all of 
 | The giant cancelled order | She finds it and removes it in S4 |
 | Non-product rows | Keep stock codes that start with a digit |
 | Country chart | Top 5 outside the UK, with "outside the UK" in the title |
-| Names in files | Write "you". Never write the teacher's or learner's name in learner files |
+| Names in files | Write "you". Never write the teacher's or learner's name in learner text. The one exception is the copyright line in the deck footer ("© 2026 Santasila Bryan Kusno. All rights reserved.") |
 | Slide look | Theme `L:soft`, left aligned, regular tone, same in all decks. No logo, no photos, colour and type only |
 | Learner files | Google Colab and Drive. English |
 | Teacher files | Bahasa Indonesia with English technical terms |
@@ -165,7 +165,7 @@ Repo folders: `sessions/sNN_short_name/` for learner files, `teacher_only/sessio
 - Every notebook runs top to bottom on its own, in a fresh kernel, with no error.
 - S4 saves her clean table to `work/sales_clean.csv`. From S5 on, the first cells load it, run `pd.to_datetime` on `invoice_date` (a CSV forgets that it was a date), then check `sales_clean.shape` is (101458, 10). A wrong shape means stop and fix before the lesson.
 - Notebooks S4 to S9 mount Drive with `from google.colab import drive` and `drive.mount("/content/drive")`. Data path: `/content/drive/MyDrive/Python for Supply Chain/data/online_retail_ii_lesson.csv`. Her files path: `.../Python for Supply Chain/work/`.
-- Build with `nbformat` from a script and execute with `nbconvert` in a local venv built from `tools/requirements.txt`. In Colab, mount cells will not run on a laptop, so for the test run replace the Drive path by the local file and keep the Drive cells in the final file.
+- Build with `nbformat` from a script and execute with `nbclient` in a local venv built from `tools/requirements.txt`. In Colab, mount cells will not run on a laptop, so for the test run replace the Drive path by the local file and keep the Drive cells in the final file.
 
 **Course-wide (`course_home/`)**
 
@@ -573,7 +573,7 @@ Upload the day before each session: S1 by 15 Nov, S2 by 17 Nov, S3 by 22 Nov, S4
 5. Run `render.py` and `audit.py` and look at every slide.
 6. Read each learner file as a non-programmer who reads English as a second language. Shorten or replace any sentence that needs a second read.
 7. No em-dashes, emojis, exclamation marks, or the words delve, leverage, seamless, journey.
-8. No school name, logo, or person's name in learner files.
+8. No school name, logo, or person's name in learner files, except the copyright line in the deck footer.
 9. No AI instructions in any file.
 
 ## 13. If she falls behind

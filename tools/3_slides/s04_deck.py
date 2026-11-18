@@ -68,7 +68,7 @@ def dataframe(d):
     k.label(d, s, x0 - 0.3, 4.75, iw + 0.6, 0.35, "index", size=16, bold=True, color=ORANGE_TEXT)
     k.label(d, s, tx + cw + gap, 4.75, cw, 0.35, "one Series", size=16, bold=True, color=ORANGE_TEXT)
     xs, w = cols(3, gap=0.25, w=10.5, x=centred(10.5))
-    for x, t in zip(xs, ["DataFrame  ≈  a sheet", "Series  ≈  a column", "index  ≈  row number, from 0"]):
+    for x, t in zip(xs, ["DataFrame  ≈  a sheet", "Series  ≈  a column", "index  ≈  row number, from 0"], strict=False):
         k.chip(d, s, x, 5.6, w, 0.6, t, SAND, NAVY, size=17, name="eq")
 
 
@@ -82,7 +82,7 @@ def read_file(d):
              ("data/", "folder"), ("online_retail_ii_lesson.csv", "file")]
     ws = [len(p) * 16 * 0.6 / 72 + 0.3 for p, _ in parts]
     x = centred(sum(ws) + 0.08 * 3)
-    for i, ((p, lab), w) in enumerate(zip(parts, ws)):
+    for i, ((p, lab), w) in enumerate(zip(parts, ws, strict=False)):
         k.chip(d, s, x, 1.85, w, 0.62, p, ORANGE if i == 3 else NAVY, WHITE if i == 3 else CODE_INK, size=16,
                mono=True, name=f"p{i}")
         k.label(d, s, x, 2.55, w, 0.35, lab, size=16, color=MUTED, name=f"pl{i}")
@@ -413,7 +413,7 @@ def summary_numbers(d):
         k.label(d, s, x - 1.0, ly + 0.3, 2.0, 0.4, lab, size=17, color=tc, name=f"l_{lab}")
     xs, w = cols(4, gap=0.25, w=10.0, x=centred(10.0))
     for x, (code, mean) in zip(xs, [(".sum()", "total"), (".mean()", "average"), (".median()", "middle"),
-                                    ("round(x, 2)", "2 decimals")]):
+                                    ("round(x, 2)", "2 decimals")], strict=False):
         k.tile(d, s, x, 4.95, w, 1.15, code, mean, mono=True, head_size=18, sub_size=15, name="sn")
 
 

@@ -6,7 +6,7 @@ Most of this session is project work; the slides frame it and the speaker notes 
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, MUTED, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +59,7 @@ def before_after(d):
     right = ["About 1 in 5 products bring 80% of revenue", "Revenue (pounds)", "about 1.9 million pounds"]
     k.label(d, s, xs[0], 1.75, w, 0.4, "draft", size=20, bold=True, color=MUTED)
     k.label(d, s, xs[1], 1.75, w, 0.4, "final", size=20, bold=True, color=ORANGE_TEXT)
-    for i, (a, b) in enumerate(zip(left, right)):
+    for i, (a, b) in enumerate(zip(left, right, strict=False)):
         ry = 2.3 + i * 1.0
         k.chip(d, s, xs[0], ry, w, 0.8, a, SAND, MUTED, size=17, mono=i == 2, name=f"l{i}")
         k.chip(d, s, xs[1], ry, w, 0.8, b, WHITE, NAVY, size=17, bold=i == 0, line=ORANGE, name=f"r{i}")

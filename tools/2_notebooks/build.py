@@ -13,6 +13,7 @@ import importlib
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import nbformat as nbf
@@ -23,7 +24,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import nbkit  # noqa: E402
 
-WORK = Path(os.environ.get("TEST_WORK", "/private/tmp/pysc_work"))
+WORK = Path(os.environ.get("TEST_WORK", Path(tempfile.gettempdir()) / "pysc_work"))
 LOCAL_DATA = str(ROOT / "data" / "online_retail_ii_lesson.csv")
 BANNED = ["delve", "leverage", "seamless", "journey"]
 SESSIONS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
@@ -59,7 +60,9 @@ def errors(nb):
         for o in c.get("outputs", []):
             if o.output_type == "error":
                 tags = c.metadata.get("tags", [])
-                found.append((i, "error-on-purpose" in tags or "exercise" in tags, o.ename))
+                # Colab drops cell tags when she saves, so a blank (____) also marks an exercise.
+                intended = "error-on-purpose" in tags or "exercise" in tags or "____" in c.source
+                found.append((i, intended, o.ename))
     return found
 
 
@@ -130,7 +133,7 @@ def build_one(key):
     for c in student.cells:
         if c.cell_type == "code":
             c["outputs"], c["execution_count"] = [], None
-    for c, r in zip(solution.cells, ran_sol.cells):
+    for c, r in zip(solution.cells, ran_sol.cells, strict=False):
         if c.cell_type == "code":
             c["outputs"] = r.get("outputs", [])
             c["execution_count"] = r.get("execution_count")

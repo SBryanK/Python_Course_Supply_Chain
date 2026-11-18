@@ -30,10 +30,7 @@ checks = []
 
 
 def check(name, got, want, tol=0.005):
-    if isinstance(want, float):
-        ok = abs(float(got) - want) <= tol
-    else:
-        ok = got == want
+    ok = abs(float(got) - want) <= tol if isinstance(want, float) else got == want
     checks.append({"check": name, "got": got, "want": want, "pass": bool(ok)})
     if not ok:
         print(f"FAIL {name}: got {got!r}, want {want!r}", flush=True)

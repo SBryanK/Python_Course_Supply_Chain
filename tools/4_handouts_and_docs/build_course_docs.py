@@ -14,7 +14,7 @@ from docx.shared import Cm, Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from build_materials import FONT, para, heading, table, run_font  # noqa: E402
+from build_materials import FONT, para, heading, table  # noqa: E402
 from content_a import ALL_A  # noqa: E402
 from content_b import ALL_B  # noqa: E402
 

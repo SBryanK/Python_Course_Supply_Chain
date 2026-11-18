@@ -44,9 +44,6 @@ checks = {
     "size MB": (round(OUT.stat().st_size / 1024 / 1024, 2), 9.3),
 }
 for name, (got, want) in checks.items():
-    if name == "size MB":
-        ok = abs(got - want) < 0.2
-    else:
-        ok = got == want
+    ok = abs(got - want) < 0.2 if name == "size MB" else got == want
     print(f"{'OK ' if ok else 'BAD'} {name}: {got} (expected {want})", flush=True)
 print("done", flush=True)

@@ -56,11 +56,12 @@ def make(cells, which):
     nb.metadata["language_info"] = {"name": "python"}
     nb.metadata["colab"] = {"provenance": []}
     out = []
-    for c in flatten(cells):
+    for i, c in enumerate(flatten(cells)):
+        cell_id = f"{which[:3]}-{i:03d}"   # fixed ids, so a rebuild changes only what you changed
         if c["kind"] == "md":
-            out.append(nbf.v4.new_markdown_cell(c["text"]))
+            out.append(nbf.v4.new_markdown_cell(c["text"], id=cell_id))
         else:
-            cell = nbf.v4.new_code_cell(c[which])
+            cell = nbf.v4.new_code_cell(c[which], id=cell_id)
             if c.get("tag"):
                 cell.metadata["tags"] = [c["tag"]]
             out.append(cell)

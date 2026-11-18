@@ -44,4 +44,19 @@ Each folder in `sessions/` has `student.ipynb`, `deck.pptx`, `deck.pdf`, `handou
 
 All 10 sessions are in the lecture style: decks with one visual anchor per slide, lean notebooks with an exercise ladder and Expected values. Handouts, answer key and teacher cards now read their exercise lists from the notebooks (`tools/4_handouts_and_docs/exercises.py`), so they always match. Notebooks 10/10 pass `build.py`, decks 11/11 pass `check_decks.py` with 0 audit warnings, handouts are 1 or 2 pages, the Drive package is refreshed.
 
-Open: `fact_check.py` cannot run until `data/work/sheet_2009_2010.csv` is regenerated (`data/raw/README.md`). Recall questions and exit tickets are unchanged. Nothing is opened in real Colab yet.
+## Audit 18 Nov 2026
+
+Everything below was fixed the same day and re-checked:
+- Notebooks 20/20 pass `test_env.py` (student and solution). `build.py` now gives fixed cell ids, so a rebuild is byte-identical, and a blank (`____`) counts as an exercise even if Colab strips the tags. S1 was rebuilt from source.
+- Decks 11/11 pass `check_decks.py` with 0 warnings, and their content is unchanged after the lint clean-up.
+- `fact_check.py` ends with `155/155 checks passed, 0 failed` (raw file sha256 matches; `data/work/` deleted again).
+- Lint is clean (`ruff` E, F, W, B, UP, SIM over `tools/`, vendored `ppt_maker/` excluded). Dead helpers `bullets` and `text_h` removed from `deckkit.py`.
+- `PLAN.md` now allows the copyright line (owner's name) in the deck footer and says `nbclient`, not `nbconvert`.
+- The Drive package is rebuilt (55 files, no teacher files, identical to the notebooks in `sessions/`).
+
+Still open (owner's call or action):
+- Nothing is in Google Drive yet. Upload `drive_package/Python for Supply Chain/`, share it, and have her add a shortcut to My Drive (notebooks read `/content/drive/MyDrive/...`). Check that `work/` arrived.
+- The GitHub repo is public and holds answer numbers (`PLAN.md`, `data/EXPLORATION.md`). Make it private or move the numbers into `teacher_only/`.
+- `README.md` (owner-maintained) still says the CSV "will be committed when Phase 2 builds it".
+- Log S1 and S2 in `teacher_only/TEACHING_TRACKER.md` and mark the tech check.
+- Nothing has been opened in real Colab yet. Open S4 in Colab before Thu 26 Nov.

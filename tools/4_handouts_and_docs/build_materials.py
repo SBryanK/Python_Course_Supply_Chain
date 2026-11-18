@@ -162,7 +162,7 @@ def make_handout(S, out_pdf):
 def make_recall(S, path):
     L = [f"# Session {S['no']}: daily recall", "",
          "Three short questions a day. Answer from memory first, then check the answers at the end.", ""]
-    for d_i, (label, qs) in enumerate(S["recall"], 1):
+    for label, qs in S["recall"]:
         L += [f"## {label}", ""]
         for i, (q, _) in enumerate(qs, 1):
             L.append(f"{i}. {q}")

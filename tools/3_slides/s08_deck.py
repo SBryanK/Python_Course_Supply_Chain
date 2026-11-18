@@ -6,7 +6,7 @@ Most of this session is project work; the slides frame it and the speaker notes 
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, MUTED, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -6,7 +6,7 @@ The speaker notes carry the explanation; the notebook is the playground.
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, PEACH, MUTED, CODE_INK, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -102,7 +102,7 @@ def variable(d):
     bins = [("product_name", '"WHITE HANGING HEART..."'), ("quantity", "6"), ("unit_price", "2.55")]
     widths = [4.6, 2.6, 2.6]
     x = centred(sum(widths) + 0.5 * 2)
-    for i, ((name, val), w) in enumerate(zip(bins, widths)):
+    for i, ((name, val), w) in enumerate(zip(bins, widths, strict=False)):
         k.chip(d, s, x, 1.85, w, 0.55, name, ORANGE, WHITE, size=17, mono=True, bold=True, name=f"l{i}")
         d.rect(s, x, 2.45, w, 1.4, SAND, name=f"b{i}")
         k.label(d, s, x, 2.45, w, 1.4, val, size=20 if i else 15, mono=True, name=f"v{i}")
@@ -211,7 +211,7 @@ def fstring(d):
                 output=["We sold 6 units for 15.3 pounds"], size=17)
     marks = [("f", "before the quote"), ("{quantity}", "the value goes here")]
     xs, w = cols(2, gap=0.4, w=8.0, x=centred(8.0))
-    for x, (head, sub) in zip(xs, marks):
+    for x, (head, sub) in zip(xs, marks, strict=False):
         k.tile(d, s, x, 4.1, w, 1.3, head, sub, mono=True, head_size=24, name="m")
     muted(d, s, 5.8, "No f: the braces print as they are.")
 

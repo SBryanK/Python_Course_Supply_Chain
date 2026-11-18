@@ -6,7 +6,7 @@ The speaker notes carry the explanation; the notebook is the playground.
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, PEACH, MUTED, CODE_INK, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,7 +83,6 @@ def counting(d):
     xs, w = cols(4)
     for i, (fn, val, xl) in enumerate(tools):
         d.rect(s, xs[i], 1.85, w, 2.9, NAVY if i == 1 else SAND, name=f"t{i}")
-        c = WHITE if i == 1 else NAVY
         k.label(d, s, xs[i], 2.05, w, 0.5, f"{fn}(quantities)", size=17, mono=True, color=CODE_INK if i == 1 else NAVY)
         k.label(d, s, xs[i], 2.65, w, 1.0, val, size=54, bold=True, color=ORANGE if i == 1 else ORANGE_TEXT)
         k.label(d, s, xs[i], 3.85, w, 0.45, f"Excel: {xl}", size=16, color="C9D3DE" if i == 1 else MUTED)

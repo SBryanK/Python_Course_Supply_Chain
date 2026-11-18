@@ -6,7 +6,7 @@ The speaker notes carry the explanation; the notebook is the playground.
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, MUTED, CODE_INK, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,13 +84,13 @@ def anatomy(d):
              (".sum()", "add each pile")]
     ws = [2.5, 4.3, 2.3, 1.4]
     x = centred(sum(ws) + 0.1 * 3)
-    for i, ((p, lab), w) in enumerate(zip(parts, ws)):
+    for i, ((p, lab), w) in enumerate(zip(parts, ws, strict=False)):
         k.chip(d, s, x, 2.0, w, 0.75, p, ORANGE if i == 1 else NAVY, WHITE if i == 1 else CODE_INK, size=17,
                mono=True, name=f"p{i}")
         k.label(d, s, x, 2.85, w, 0.35, lab, size=15, color=MUTED, name=f"pl{i}")
         x += w + 0.1
     xs, w = cols(3, gap=0.3, w=9.0, x=centred(9.0))
-    for x, (code, mean) in zip(xs, [(".sum()", "total"), (".mean()", "average"), (".count()", "how many rows")]):
+    for x, (code, mean) in zip(xs, [(".sum()", "total"), (".mean()", "average"), (".count()", "how many rows")], strict=False):
         k.tile(d, s, x, 3.9, w, 1.2, code, mean, mono=True, head_size=20, name="agg")
 
 

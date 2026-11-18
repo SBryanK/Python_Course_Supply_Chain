@@ -4,6 +4,7 @@ Use it in a fresh venv with a chosen pandas version, to see if the course still 
 Run:  <python> tools/2_notebooks/test_env.py [work_dir]
 """
 import sys
+import tempfile
 from pathlib import Path
 
 import nbformat as nbf
@@ -12,9 +13,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402
 
-work = sys.argv[1] if len(sys.argv) > 1 else "/private/tmp/pysc_work_env"
+work = sys.argv[1] if len(sys.argv) > 1 else str(Path(tempfile.gettempdir()) / "pysc_work_env")
 build.WORK = Path(work)
-import pandas, matplotlib  # noqa: E402,F401
+import matplotlib  # noqa: E402
+import pandas  # noqa: E402
 print("python", sys.version.split()[0], "pandas", pandas.__version__, "matplotlib", matplotlib.__version__, flush=True)
 
 bad = 0

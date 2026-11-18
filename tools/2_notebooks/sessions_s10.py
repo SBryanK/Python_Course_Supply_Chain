@@ -1,4 +1,4 @@
-from nbkit import md, code, task
+from nbkit import md, task
 
 cells = [
     md("""# Session 10: Showtime

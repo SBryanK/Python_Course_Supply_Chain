@@ -6,7 +6,7 @@ This session is her presentation and a look back; the slides only frame it.
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,7 +47,7 @@ def talk(d):
     x = centred(5 * unit)
     for i, (t, mins, f, c) in enumerate(parts):
         w = mins * unit
-        shp = d.rect(s, x, 2.0, w - 0.08, 1.4, f, line=SKY if f == CREAM else None, rounded=False, name=f"p{i}")
+        d.rect(s, x, 2.0, w - 0.08, 1.4, f, line=SKY if f == CREAM else None, rounded=False, name=f"p{i}")
         k.label(d, s, x, 2.0, w - 0.08, 1.4, t, size=19, bold=True, color=c, name=f"t{i}")
         k.label(d, s, x, 3.5, w - 0.08, 0.4, f"{mins} min", size=17, color=MUTED, name=f"m{i}")
         x += w
@@ -82,7 +82,7 @@ def feedback(d):
                fill=WHITE if i == 2 else SAND, line=ORANGE if i == 2 else None)
     crit = ["Clarity", "Evidence", "Recommendation", "Delivery"]
     xs, w = cols(4, gap=0.2, w=10.0, x=centred(10.0))
-    for x, c in zip(xs, crit):
+    for x, c in zip(xs, crit, strict=False):
         k.chip(d, s, x, 4.3, w, 0.65, f"{c}  1-4", NAVY, WHITE, size=17, name="c")
 
 

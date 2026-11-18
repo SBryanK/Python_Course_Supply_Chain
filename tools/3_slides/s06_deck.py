@@ -6,7 +6,7 @@ The speaker notes carry the explanation; the notebook is the playground.
 from pathlib import Path
 
 import deckkit as k
-from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, SKY, PEACH, CREAM, MUTED, CODE_INK, WHITE, cols,
+from deckkit import (M, CW, NAVY, ORANGE, ORANGE_TEXT, SAND, PEACH, MUTED, CODE_INK, WHITE, cols,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
