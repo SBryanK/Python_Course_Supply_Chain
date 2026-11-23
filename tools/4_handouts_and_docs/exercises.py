@@ -14,7 +14,7 @@ import importlib  # noqa: E402
 import nbkit  # noqa: E402
 
 TASK = re.compile(r"^\*\*(Predict|Fill in|Fix it|Write it|Case|Extra)\.\*\*\s*(.*)$", re.S)
-KEEP_OWN = {7, 8, 9}   # project items that are not notebook tasks stay as they were
+KEEP_OWN = {5}   # project items that are not notebook tasks stay as they were
 
 
 def plain(text):

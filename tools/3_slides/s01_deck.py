@@ -1,4 +1,4 @@
-"""Build the S1 deck: Hello, Python.
+"""Build the S1 deck: Variables, Data Types, Lists, Dicts and If-Else.
 
 Theory slides that the teacher talks over: a title, one visual anchor, and at most one short line.
 The speaker notes carry the explanation; the notebook is the playground.
@@ -10,23 +10,25 @@ from deckkit import (M, NAVY, ORANGE, ORANGE_TEXT, SAND, PEACH, MUTED, CODE_INK,
                      centred, muted)
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "sessions" / "s01_hello_python" / "deck.pptx"
+OUT = ROOT / "sessions" / "s01_variables_lists_if_else" / "deck.pptx"
+QUANTITIES = [6, 6, 8, 6, 6, 2, 6]
 
 
 def cover(d):
-    k.cover_for(d, "print, variables, types, f-strings, errors",
-                "Halo, selamat datang di sesi pertama dari sepuluh. Lihat jalannya: sepuluh titik, dan hari ini kita "
-                "di titik satu. Pertanyaan hari ini sederhana: berapa nilai satu baris pesanan? Kita bergantian: teori "
-                "sebentar di slide, lalu kamu yang mengetik di notebook. Siap?")
+    k.cover_for(d, "variables, types, f-strings, lists, dicts, if rules",
+                "Halo, selamat datang di sesi pertama dari enam sesi. Lihat jalannya: enam titik, dan hari ini kita "
+                "di titik satu. Pertanyaan hari ini: berapa nilai satu baris pesanan, dan baris mana yang besar? Kita "
+                "bergantian: teori sebentar di slide, lalu kamu yang mengetik di notebook. Siap?")
 
 
 def goals(d):
     s, y = k.slide(d, "Today",
-                   "Ini enam bagian hari ini. Satu, Colab dan cara menjalankan sel. Dua, print. Tiga, variabel. Empat, "
-                   "tipe data. Lima, menghitung dan membulatkan. Enam, f-string dan membaca error. Setiap bagian punya "
-                   "latihan di notebook.", seconds=35)
-    items = [("Colab", "Shift + Enter"), ("print", "show a value"), ("Variables", "a label on a bin"),
-             ("Types", "int  float  str"), ("Maths", "*  round()"), ("f-strings, errors", 'f"...{x}"')]
+                   "Ini enam bagian hari ini. Satu, VS Code dan print. Dua, variabel dan tipe data. Tiga, menghitung, "
+                   "membulatkan dan f-string. Empat, membaca error. Lima, list dan menghitung isinya. Enam, dictionary "
+                   "dan aturan if. Setiap bagian punya latihan di notebook.", seconds=35)
+    items = [("VS Code, print", "Shift + Enter"), ("Variables, types", "int  float  str"),
+             ("Maths, f-strings", 'round()  f"...{x}"'), ("Reading errors", "read the last line"),
+             ("Lists", "[6, 6, 8]  len  sum"), ("Dicts, if rules", '{"qty": 6}  if / else')]
     xs, w = cols(3)
     for i, (head, sub) in enumerate(items):
         x, ty = xs[i % 3], 1.75 + (i // 3) * 2.45
@@ -53,11 +55,11 @@ def why(d):
     muted(d, s, 5.2, "Excel stays. Python takes the heavy part.")
 
 
-def colab(d):
-    s, y = k.slide(d, "Colab: text cells and code cells",
-                   "Ini Colab, notebook di browser. Ada dua jenis kotak. Kotak teks berisi penjelasan. Kotak kode berisi "
-                   "Python. Klik kotak kode, tekan Shift dan Enter, dan hasilnya muncul tepat di bawahnya. Tidak perlu "
-                   "install apa pun, cukup akun Google. Menurutmu, di mana hasilnya muncul?", seconds=60)
+def vscode(d):
+    s, y = k.slide(d, "VS Code: text cells and code cells",
+                   "Ini VS Code dengan notebook. Ada dua jenis kotak. Kotak teks berisi penjelasan. Kotak kode berisi "
+                   "Python. Klik kotak kode, tekan Shift dan Enter, dan hasilnya muncul tepat di bawahnya. Kalau diminta "
+                   "memilih kernel, pilih Python 3.12 yang sudah kamu install. Menurutmu, di mana hasilnya muncul?", seconds=60)
     x0 = centred(11.45)
     d.rect(s, x0, 1.8, 9.0, 0.8, WHITE, line=SAND, name="text_cell")
     k.label(d, s, x0 + 0.3, 1.8, 8.4, 0.8, "## Variables   (a text cell)", size=18, color=MUTED, align="left",
@@ -230,8 +232,8 @@ def tracebacks(d):
 
 
 def errors(d):
-    s, y = k.slide(d, "Three errors you will meet",
-                   "Tiga error yang paling sering hari ini. NameError: Python tidak kenal namanya, biasanya salah ketik "
+    s, y = k.slide(d, "Three errors you will meet first",
+                   "Tiga error yang paling sering di bagian pertama. NameError: Python tidak kenal namanya, biasanya salah ketik "
                    "atau sel di atas belum dijalankan. SyntaxError: kurung atau kutip kurang. TypeError: mencampur teks "
                    "dan angka. Di notebook, kamu akan memperbaiki ketiganya. Mana yang paling mungkin kamu buat?",
                    seconds=60)
@@ -246,42 +248,193 @@ def errors(d):
         k.chip(d, s, xs[i] + 0.3, 4.05, w - 0.6, 0.6, ex, NAVY, CODE_INK, size=16, mono=True, name=f"x{i}")
 
 
+def shelf(d):
+    s, y = k.slide(d, "A list is a row of bins",
+                   "Sekarang bagian kedua: menyimpan banyak nilai sekaligus. List adalah satu rak dengan banyak tempat, "
+                   "berurutan. Di Excel, ini seperti satu kolom berisi nilai. Ditulis dengan kurung siku, dipisah koma. "
+                   "Ini tujuh quantity pertama dari data kita.", seconds=55)
+    w, gap = 1.3, 0.15
+    x0 = centred(7 * w + 6 * gap)
+    d.rect(s, x0 - 0.2, 3.05, 7 * w + 6 * gap + 0.4, 0.18, MUTED, rounded=False, name="shelf")
+    for i, q in enumerate(QUANTITIES):
+        d.rect(s, x0 + i * (w + gap), 1.85, w, 1.15, SAND, name=f"bin{i}")
+        k.label(d, s, x0 + i * (w + gap), 1.85, w, 1.15, str(q), size=30, bold=True, mono=True, name=f"q{i}")
+    k.code_card(d, s, centred(8.4), 4.0, 8.4, ["quantities = [6, 6, 8, 6, 6, 2, 6]"], size=19)
+    muted(d, s, 5.3, "Like one column in Excel")
+
+
+def index(d):
+    s, y = k.slide(d, "Python counts from 0",
+                   "Setiap tempat punya nomor posisi, namanya index. Python mulai dari nol, bukan satu. Jadi isi pertama "
+                   "adalah quantities nol. Minus satu artinya yang terakhir, dihitung dari belakang. Kalau meminta nomor "
+                   "yang tidak ada, misalnya tujuh, muncul IndexError. Menurutmu, berapa quantities dua?", seconds=65)
+    w, gap = 1.3, 0.15
+    x0 = centred(7 * w + 6 * gap)
+    for i, q in enumerate(QUANTITIES):
+        x = x0 + i * (w + gap)
+        hot = i in (0, 6)
+        k.chip(d, s, x, 1.95, w, 1.0, str(q), ORANGE if hot else SAND, WHITE if hot else NAVY, size=28, bold=True,
+               mono=True, name=f"b{i}")
+        k.label(d, s, x, 3.05, w, 0.4, str(i), size=20, bold=True, mono=True, color=ORANGE_TEXT if hot else NAVY,
+                name=f"i{i}")
+        k.label(d, s, x, 3.45, w, 0.35, str(i - 7), size=15, mono=True, color=MUTED, name=f"n{i}")
+    k.label(d, s, x0 - 1.4, 3.05, 1.3, 0.4, "index", size=15, color=MUTED, align="right", name="li")
+    k.label(d, s, x0 - 1.4, 3.45, 1.3, 0.35, "from end", size=15, color=MUTED, align="right", name="ln")
+    xs, w2 = cols(2, gap=0.4, w=8.0, x=centred(8.0))
+    k.code_card(d, s, xs[0], 4.3, w2, ["quantities[0]"], output=["6"], size=18, name="c0")
+    k.code_card(d, s, xs[1], 4.3, w2, ["quantities[-1]"], output=["6"], size=18, name="c1")
+
+
+def counting(d):
+    s, y = k.slide(d, "Count, total, smallest, largest",
+                   "Empat alat ini sama dengan COUNT, SUM, MIN dan MAX di Excel. Hanya ejaannya yang baru. len menghitung "
+                   "berapa isi, sum menjumlahkan, min yang terkecil, max yang terbesar. Ini cara cepat melihat satu "
+                   "kolom angka.", seconds=55)
+    tools = [("len", "7", "COUNT"), ("sum", "40", "SUM"), ("min", "2", "MIN"), ("max", "8", "MAX")]
+    xs, w = cols(4)
+    for i, (fn, val, xl) in enumerate(tools):
+        d.rect(s, xs[i], 1.85, w, 2.9, NAVY if i == 1 else SAND, name=f"t{i}")
+        k.label(d, s, xs[i], 2.05, w, 0.5, f"{fn}(quantities)", size=17, mono=True, color=CODE_INK if i == 1 else NAVY)
+        k.label(d, s, xs[i], 2.65, w, 1.0, val, size=54, bold=True, color=ORANGE if i == 1 else ORANGE_TEXT)
+        k.label(d, s, xs[i], 3.85, w, 0.45, f"Excel: {xl}", size=16, color="C9D3DE" if i == 1 else MUTED)
+    muted(d, s, 5.35, "Same idea, new spelling.")
+
+
+def card(d):
+    s, y = k.slide(d, "A dictionary is a product card",
+                   "Dictionary adalah kartu produk: setiap nilai punya nama. Nama di kiri disebut key, nilainya di kanan. "
+                   "Di Excel, ini seperti satu baris dengan judul kolom. Ditulis dengan kurung kurawal, key dan nilai "
+                   "dipisah titik dua. Bedanya dengan list: list memakai posisi, dictionary memakai nama.", seconds=60)
+    fields = [("stock_code", '"85123A"'), ("quantity", "6"), ("price", "2.55"), ("country", '"United Kingdom"')]
+    x0, w = centred(8.0), 8.0
+    d.rect(s, x0, 1.8, w, 3.4, WHITE, line=SAND, name="card")
+    d.rect(s, x0, 1.8, w, 0.12, ORANGE, rounded=False, name="card_top")
+    for i, (key, val) in enumerate(fields):
+        ry = 2.15 + i * 0.72
+        k.chip(d, s, x0 + 0.4, ry, 2.8, 0.55, key, SAND, NAVY, size=17, mono=True, bold=True, name=f"k{i}")
+        k.label(d, s, x0 + 3.5, ry, 4.2, 0.55, val, size=19, mono=True, align="left", name=f"v{i}")
+    k.label(d, s, x0 + 0.4, 5.3, 2.8, 0.35, "key", size=16, bold=True, color=ORANGE_TEXT)
+    k.label(d, s, x0 + 3.5, 5.3, 2.0, 0.35, "value", size=16, bold=True, color=ORANGE_TEXT, align="left")
+
+
+def lookup(d):
+    s, y = k.slide(d, "Look up by name, not by position",
+                   "Untuk mengambil nilai, tulis nama kartu lalu key di kurung siku. Tidak perlu ingat posisinya. Kalau "
+                   "key salah ketik, atau huruf besar kecilnya beda, Python memberi KeyError. Nama key harus persis "
+                   "sama. Di sesi tiga, nama kolom di pandas bekerja dengan cara yang sama.", seconds=55)
+    k.code_card(d, s, centred(8.4), 1.85, 8.4, ['order_line["quantity"]'], output=["6"], size=20, name="ok")
+    k.code_card(d, s, centred(8.4), 3.55, 8.4, ['order_line["Quantity"]'], output=["KeyError: 'Quantity'"], size=20,
+                name="bad")
+    muted(d, s, 5.35, "The key must match exactly.")
+
+
+def compare(d):
+    s, y = k.slide(d, "A comparison answers True or False",
+                   "Perbandingan mengajukan pertanyaan, dan jawabannya True atau False. Di Excel, sama seperti A2 lebih "
+                   "besar dari 10. Yang penting: satu tanda sama dengan menyimpan nilai, dua tanda sama dengan bertanya. "
+                   "Ini kesalahan paling sering di awal. Apa jawaban 6 lebih besar dari 10?", seconds=60)
+    rows = [("6 > 10", "False"), ("6 == 6", "True"), ('"UK" == "Germany"', "False")]
+    x0 = centred(5.0 + 1.2 + 2.2)
+    for i, (expr, res) in enumerate(rows):
+        ry = 1.85 + i * 0.85
+        k.chip(d, s, x0, ry, 5.0, 0.62, expr, NAVY, CODE_INK, size=18, mono=True, name=f"e{i}")
+        k.arrow(d, s, x0 + 5.2, ry + 0.17, 0.8, 0.28)
+        t = res == "True"
+        k.chip(d, s, x0 + 6.2, ry, 2.2, 0.62, res, ORANGE if t else SAND, WHITE if t else NAVY, size=18, mono=True,
+               name=f"r{i}")
+    xs, w = cols(2, gap=0.4, w=8.0, x=centred(8.0))
+    k.tile(d, s, xs[0], 4.55, w, 1.2, "=", "stores", mono=True, head_size=30, name="one")
+    k.tile(d, s, xs[1], 4.55, w, 1.2, "==", "asks", mono=True, head_size=30, fill=PEACH, line=ORANGE, name="two")
+
+
+def rule(d):
+    s, y = k.slide(d, "if, elif, else: a packing rule",
+                   "Aturan if seperti aturan di gudang. Cek syarat pertama; kalau benar, lakukan itu dan berhenti. Kalau "
+                   "tidak, cek syarat berikutnya, elif. Kalau semua salah, lakukan else. Hanya satu cabang yang jalan. "
+                   "Angka 100 dan 12 ini angka latihan, bukan aturan bisnis. Untuk quantity 6, cabang mana yang jalan?",
+                   seconds=70)
+    steps = [("quantity >= 100", "Big"), ("quantity >= 12", "Medium"), ("else", "Small")]
+    x0 = centred(4.0 + 1.0 + 2.6)
+    for i, (cond, out) in enumerate(steps):
+        ry = 1.85 + i * 1.15
+        last = i == 2
+        k.chip(d, s, x0, ry, 4.0, 0.8, cond, NAVY, CODE_INK, size=19, mono=True, name=f"c{i}")
+        k.arrow(d, s, x0 + 4.15, ry + 0.24, 0.7, 0.32, fill=ORANGE if last else MUTED)
+        k.chip(d, s, x0 + 5.0, ry, 2.6, 0.8, out, ORANGE if last else SAND, WHITE if last else NAVY, size=20,
+               bold=True, name=f"o{i}")
+        if i < 2:
+            k.label(d, s, x0, ry + 0.8, 4.0, 0.35, "no", size=14, color=MUTED, name=f"no{i}")
+    muted(d, s, 5.5, "quantity = 6: only one branch runs.")
+
+
+def indent(d):
+    s, y = k.slide(d, "The colon and the indent",
+                   "Dua hal kecil yang wajib: titik dua di akhir baris if, dan empat spasi di baris di bawahnya. Indent "
+                   "itu bagian dari aturan, bukan hiasan. Itu cara Python tahu baris mana yang termasuk cabang itu. Tanpa "
+                   "titik dua atau tanpa indent, muncul SyntaxError atau IndentationError.", seconds=60)
+    k.code_card(d, s, centred(8.0), 1.85, 8.0,
+                ["if quantity >= 100:", '    print("Big order line")', "elif quantity >= 12:",
+                 '    print("Medium order line")', "else:", '    print("Small order line")'], size=19)
+    k.chip(d, s, centred(8.0) + 8.25, 2.05, 1.9, 0.55, ":  ends it", ORANGE, WHITE, size=16, bold=True, name="colon")
+    k.chip(d, s, centred(8.0) + 8.25, 2.75, 1.9, 0.55, "4 spaces", PEACH, NAVY, size=16, bold=True, name="sp")
+    k.box(d, s, centred(7.6), 5.25, 7.6, "No colon or no indent: the rule breaks.", size=18)
+
+
+def lines_not_orders(d):
+    s, y = k.slide(d, "A big line, not a big order",
+                   "Satu hal penting tentang data kita: setiap baris adalah satu produk di satu invoice. Satu invoice bisa "
+                   "punya banyak baris. Jadi hari ini kita bertanya tentang baris yang besar, bukan pesanan yang besar. "
+                   "Pesanan utuh baru kita hitung di sesi tiga. Kenapa perbedaan ini penting untuk laporan?",
+                   seconds=55)
+    k.chip(d, s, centred(10.0), 1.85, 10.0, 0.7, "Invoice 536365", NAVY, WHITE, size=20, bold=True, name="inv")
+    lines = ["WHITE HANGING HEART T-LIGHT HOLDER   6", "WHITE METAL LANTERN   6", "CREAM CUPID HEARTS COAT HANGER   8"]
+    for i, t in enumerate(lines):
+        k.chip(d, s, centred(10.0) + 0.6, 2.75 + i * 0.68, 9.4, 0.56, t, WHITE if i else PEACH, NAVY, size=17,
+               mono=True, line=SAND, name=f"l{i}")
+    k.label(d, s, centred(10.0), 4.85, 10.0, 0.4, "one row = one product on one invoice", size=18, bold=True,
+            color=ORANGE_TEXT)
+
+
 def toolkit(d):
     s, y = k.slide(d, "Your first toolkit",
                    "Ini ringkasan alat hari ini, seperti contekan. Kamu akan memakai semuanya lagi di setiap sesi. Mana "
                    "yang paling sulit diingat?", seconds=35)
-    rows = [["Code", "Does"], ["print(x)", "show a value"], ["quantity = 6", "store a value in a name"],
-            ["type(x)", "int, float or str"], ["*  /  +  -", "multiply, divide, add, subtract"],
-            ["round(x, 2)", "keep 2 decimals"], ['f"...{x}..."', "a sentence with values"]]
-    k.ltable(d, s, centred(9.0), 1.75, 9.0, rows, [3.6, 5.4], code_cols=(0,), size=16, row_h=0.55)
+    rows = [["Code", "Does"], ["print(x) / quantity = 6", "show a value / store a value"],
+            ["type(x) / round(x, 2)", "int, float, str / keep 2 decimals"],
+            ['f"...{x}..."', "a sentence with values"], ["[6, 6, 8] / quantities[0]", "a list / the first value (from 0)"],
+            ["len  sum  min  max", "count, total, smallest, largest"],
+            ['{"quantity": 6} / card["quantity"]', "a dictionary / look up by name"],
+            ["==  !=  >  >= / if / elif / else", "compare / choose one branch"]]
+    k.ltable(d, s, centred(10.4), 1.7, 10.4, rows, [4.8, 5.6], code_cols=(0,), size=15, row_h=0.5)
 
 
-def now_colab(d):
-    s, y = k.slide(d, "Now in Colab",
-                   "Sekarang kita pindah ke notebook s1_hello_python. Latihannya naik seperti tangga: dua tebakan, satu "
-                   "isian, tiga bug yang harus diperbaiki, tiga kode yang kamu tulis sendiri, dan satu kasus invoice. "
+def now_in_code(d):
+    s, y = k.slide(d, "Now in VS Code",
+                   "Sekarang kita pindah ke notebook s1_variables_lists_if_else. Latihannya naik seperti tangga: empat tebakan, "
+                   "tiga isian, tiga bug yang harus diperbaiki, empat kode yang kamu tulis sendiri, dan satu kasus invoice. "
                    "Kamu yang mengetik semuanya. Siap?", seconds=35)
-    k.ladder(d, s, M, 1.85, 8.0, 3.6, [("Predict", 2), ("Fill in", 1), ("Fix it", 3), ("Write it", 3), ("Case", 1)])
+    k.ladder(d, s, M, 1.85, 8.0, 3.6, [("Predict", 4), ("Fill in", 3), ("Fix it", 3), ("Write it", 4), ("Case", 1)])
     d.text(s, 9.3, 1.9, 3.43, 4.2,
            [{"text": "Notebook", "bold": True, "color": ORANGE_TEXT, "size": 16},
-            {"text": "s1_hello_python", "after": 14},
+            {"text": "s1_variables_lists_if_else", "after": 14},
             {"text": "Homework", "bold": True, "color": ORANGE_TEXT, "size": 16},
             {"text": "2 extras", "after": 14},
             {"text": "Recall", "bold": True, "color": ORANGE_TEXT, "size": 16},
-            {"text": "Tue 17 Nov"}],
+            {"text": "Tue 24, Wed 25 Nov"}],
            size=20, color=NAVY, name="side")
 
 
 def thanks(d):
-    k.thanks_next(d, "Terima kasih untuk hari ini. Kamu sudah menulis Python pertamamu dan menghitung nilai satu baris "
-                     "pesanan. Titik satu selesai. Berikutnya titik dua: daftar, kartu produk dan aturan if, untuk "
-                     "mencari baris pesanan yang besar. Jangan lupa recall hari Selasa.")
+    k.thanks_next(d, "Terima kasih untuk hari ini. Kamu sudah menulis Python pertamamu, memakai list, dictionary dan "
+                     "aturan if. Titik satu selesai. Berikutnya titik dua hari Kamis: loop dan function, supaya satu "
+                     "aturan bisa memberi label ke setiap baris. Jangan lupa recall Selasa dan Rabu.")
 
 
 def build():
     d = k.lecture_deck(1)
-    for make in (cover, goals, why, colab, order, printing, variable, update, types, text_numbers, maths,
-                 float_surprise, rounding, fstring, tracebacks, errors, toolkit, now_colab, thanks):
+    for make in (cover, goals, why, vscode, order, printing, variable, update, types, text_numbers, maths,
+                 float_surprise, rounding, fstring, tracebacks, errors, shelf, index, counting, card, lookup,
+                 compare, rule, indent, lines_not_orders, toolkit, now_in_code, thanks):
         make(d)
     k.save(d, OUT)
 

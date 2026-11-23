@@ -123,8 +123,8 @@ def make_handout(S, out_pdf):
         heading(doc, "Three common errors")
         table(doc, [["Error", "What to do"]] + [list(e) for e in S["errors"]], [4.3, 13.5])
     if S.get("exercises"):
-        heading(doc, "Exercises and expected answers")
-        table(doc, [["Exercise", "Expected"]] + [list(e) for e in S["exercises"]], [8.8, 9.0])
+        heading(doc, "Exercises (guess first, then run)")
+        table(doc, [["Exercise"]] + [[e[0]] for e in S["exercises"]], [17.8])
     extra = S.get("extra_table")
     if extra:
         heading(doc, S["extra_title"])
@@ -160,6 +160,8 @@ def make_handout(S, out_pdf):
 
 
 def make_recall(S, path):
+    """Write the daily recall sheet as a PDF. The answers sit on the last page."""
+    from mdpdf import md_to_pdf   # imported here because mdpdf imports this module
     L = [f"# Session {S['no']}: daily recall", "",
          "Three short questions a day. Answer from memory first, then check the answers at the end.", ""]
     for label, qs in S["recall"]:
@@ -173,7 +175,7 @@ def make_recall(S, path):
         for i, (_, a) in enumerate(qs, 1):
             L.append(f"{i}. {a}")
         L.append("")
-    path.write_text("\n".join(L).rstrip() + "\n")
+    md_to_pdf("\n".join(L).rstrip() + "\n", path)
 
 
 def make_exit(S, path):
@@ -214,7 +216,7 @@ if __name__ == "__main__":
         sdir.mkdir(parents=True, exist_ok=True)
         tdir.mkdir(parents=True, exist_ok=True)
         pages = make_handout(S, sdir / "handout.pdf")
-        make_recall(S, sdir / "recall.md")
+        make_recall(S, sdir / "recall.pdf")
         make_exit(S, tdir / "exit_ticket.md")
         make_card(S, tdir / "teacher_card.md")
         flag = "" if pages <= 2 else "  FAIL more than 2 pages"

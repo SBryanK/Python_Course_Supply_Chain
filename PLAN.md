@@ -2,18 +2,28 @@
 
 This file tells a builder (a person or an AI) exactly what to make. Read all of it before you start. Every decision is already made. Do not ask questions, and do not leave placeholders.
 
+## Changes of 21 Nov 2026 (these override the text below)
+
+- **Tools.** She works on her own Windows laptop: GitHub Desktop, Python 3.12, VS Code with the Python and Jupyter extensions. No Google Colab and no Google Drive. Everything below that says Colab, Drive, `drive.mount` or `/content/drive/...` now means: open the notebook in VS Code. Setup is in `course_home/setup_guide.pdf`.
+- **Delivery.** A private GitHub repository, `python-for-supply-chain`, built by `tools/5_learner_repo/assemble_repo.py --week N`. One week is released at a time. She clicks Fetch origin, then Pull origin.
+- **Paths.** Notebooks sit in `week_N_name/sNN_name/`. Data is read from `../../data/online_retail_ii_lesson.csv`. Her files are saved in `../../work/`. S3 homework is to check that `import pandas` runs.
+- **Guess first.** The student notebook and the handout show no `Expected:` values. She attempts every task before the teacher explains. The solution notebook, `ANSWER_KEY.md` and the teacher cards keep the answers.
+- **Names.** Sessions and weeks are named after what they teach (`PROGRESS.md` has the table). Week folders: `week_1_python_basics`, `week_2_functions_and_data_cleaning`, `week_3_analysis_and_charts`, `week_4_project_and_presentation`. `course_home/` has no number prefix.
+- **PDF, not Markdown.** Recall sheets, guides, templates and the data description are PDF. Their Markdown sources live in `tools/4_handouts_and_docs/guides/` and are built by `build_course_docs.py`. Only the repository `README.md` stays Markdown.
+- **Time.** Class is 20:00 to 21:00 WIB (21:00 to 22:00 SGT). The session shapes below were planned for 75 to 90 minutes, so use the cut order in section 13.
+
 ## 1. The two audiences
 
 | | Michella (the learner) | The teacher |
 |---|---|---|
 | Sees | The lesson data, student notebooks, slides (PDF), handouts, recall sheets, course home | Everything, including solutions and teacher cards |
-| Goes to | Google Drive, folder `Python for Supply Chain/` | Stays local in `teacher_only/` (never committed, never shared) |
+| Goes to | Private GitHub repository `python-for-supply-chain` | Stays local in `teacher_only/` (never committed, never shared) |
 
 **The course is traditional.** One teacher, one learner, live on a screen share. Notebook, slides and handout. No video, no tool tours, no AI lessons. If she wants to use an AI tool while she studies, that is her own choice and is not part of the course.
 
 **Who the learner is:** a final-year logistics and supply chain student. Never coded. Strong in Excel (formulas, filters, VLOOKUP, PivotTables). Quick, but needs repetition to remember syntax. Windows laptop, Google Colab in the browser, nothing installed. The teacher speaks Bahasa Indonesia with her; all written material for her is in English. Her English is good but it is a second language.
 
-**Goal by 17 Dec 2026:** she cleans and analyses a real sales dataset in Python, shows it in clear charts, and presents one finding in 5 minutes. She keeps one project on GitHub.
+**Goal by 10 Dec 2026:** she cleans and analyses a real sales dataset in Python, shows it in clear charts, and presents one finding in 5 minutes. She keeps one project on GitHub.
 
 **Not the goal:** machine learning, forecasting, optimisation, deep SQL or Power BI.
 
@@ -22,8 +32,8 @@ This file tells a builder (a person or an AI) exactly what to make. Read all of 
 | Topic | Decision |
 |---|---|
 | Course name | Python for Supply Chain (no course code) |
-| Sessions | 10, Mon/Wed/Thu, 15:00 SGT (14:00 WIB), 90-minute slot |
-| Dates | S1 Mon 16 Nov, S2 Wed 18 Nov, S3 Mon 23 Nov, S4 Thu 26 Nov, S5 Mon 30 Nov, S6 Thu 3 Dec, S7 Mon 7 Dec, S8 Thu 10 Dec, S9 Mon 14 Dec, S10 Thu 17 Dec |
+| Sessions | 6, Mon/Thu, 20:00 to 21:00 WIB (21:00 to 22:00 SGT) |
+| Dates | S1 Mon 23 Nov, S2 Thu 26 Nov, S3 Mon 30 Nov, S4 Thu 3 Dec, S5 Mon 7 Dec, S6 Thu 10 Dec |
 | Shape | Block 1 (35 min), break (5), Block 2 (35). Nine sessions plan 75 minutes. S4 plans 80. Every session stops at 90. The spare minutes are for setup and overrun |
 | Data | Real data only. Slice of UCI Online Retail II, Dec 2010 to Feb 2011 (section 3) |
 | The giant cancelled order | She finds it and removes it in S4 |
@@ -31,7 +41,7 @@ This file tells a builder (a person or an AI) exactly what to make. Read all of 
 | Country chart | Top 5 outside the UK, with "outside the UK" in the title |
 | Names in files | Write "you". Never write the teacher's or learner's name in learner text. The one exception is the copyright line in the deck footer ("© 2026 Santasila Bryan Kusno. All rights reserved.") |
 | Slide look | Theme `L:soft`, left aligned, regular tone, same in all decks. No logo, no photos, colour and type only |
-| Learner files | Google Colab and Drive. English |
+| Learner files | GitHub, VS Code. English |
 | Teacher files | Bahasa Indonesia with English technical terms |
 | Charts | matplotlib first, then seaborn (seaborn is homework) |
 | SQL and Power BI | A short taste in S7 (SQL 15 min, Power BI 7-minute demo) |
@@ -156,7 +166,7 @@ Repo folders: `sessions/sNN_short_name/` for learner files, `teacher_only/sessio
 | `student.ipynb` | Her | The playground. Max 50 cells, lean text (one line per text cell). Exercises climb a ladder: Predict, Fill in (`____` blanks), Fix it, Write it, Case, then Extra for homework. Each task line ends with `Expected:` and the value. No `check()` helper |
 | `deck.pptx` + `deck.pdf` | Her (PDF), teacher (PPTX) | Lecture deck, 10 to 30 slides, the theory the teacher talks over. Spec in section 7 |
 | `handout.pdf` | Her | One page if possible, two at most, black and white. The concept table (daily life, Excel, limit), code patterns, 3 common errors with fixes, the exercise list with expected answers |
-| `recall.md` | Her | 3 short questions per day until the next session, one old topic and two new. Answers in a separate section at the end |
+| `recall.pdf` | Her | 3 short questions per day until the next session, one old topic and two new. Answers in a separate section at the end |
 | `solution.ipynb` | Teacher | Same notebook with answers, run top to bottom |
 | `teacher_card.md` | Teacher | Bahasa Indonesia with English terms, one page: the question, ideas in order, analogies and limits, 2 likely mistakes, hint ladder for the hardest exercise, timing |
 | `exit_ticket.md` | Teacher | 2 questions and the answers |
@@ -180,7 +190,7 @@ Repo folders: `sessions/sNN_short_name/` for learner files, `teacher_only/sessio
 | `presentation_guide.md` | Answer first. 3 content slides plus cover and thank-you. The 5-minute shape. Say numbers simply ("about 1 in 5 products"). A 2-minute "walk me through your project" version |
 | `presentation_scoring.md` | Clarity, evidence, recommendation, delivery, each 1 to 4 with a one-line anchor for every score. Project 10/10/10. Cold test out of 4. Reflection complete, partial or missing |
 | `intro_sql.md`, `sql_playground.md`, `intro_powerbi.md` | One page each, the self-study versions of S7 |
-| `github_guide.md` | One page: make an account, make an empty public repository, save the notebook from Colab, write the README |
+| `github_guide.md` | One page: new repository in GitHub Desktop, add the notebook and README in VS Code, commit, publish |
 | `presentation_template.pptx` | Cover, question, finding, recommendation, thank-you, same theme, with a hint on each slide |
 | `optional_jan_module.md` | Outline only (deeper Power BI, SQL, VS Code, git). Do not build it |
 
@@ -207,7 +217,7 @@ Use the `ppt-maker` skill. Environment, patches and exact commands are in `tools
 
 Each session lists: the question, timing, concepts, the code she types, the notebook flow, exit ticket, recall and homework. Build the deck, handout and teacher card from these.
 
-### S1, Mon 16 Nov: Hello, Python
+### S1, Mon 23 Nov: Variables and Data Types
 
 **Question:** What is one order line worth?
 **New words (define on first use):** order line (one product on one receipt), variable, data type, f-string, error message.
@@ -237,9 +247,9 @@ print(f"We sold {quantity} units of {product_name} for {round(sales_value, 2)} p
 
 **Handout:** the concepts table, code patterns, the three errors and fixes, exercises with answers, and the first 12 real order lines (invoice 536365 plus 540815) for homework.
 **Exit ticket:** (1) predict a 3-line cell that prints a value and its rounded value. (2) name the error in one broken cell and fix it.
-**Recall:** Tue 17 Nov. **Homework:** finish the worksheet, make the three errors on purpose, write one f-string about rows 8 to 10 on the handout.
+**Recall:** Tue 24 Nov. **Homework:** finish the worksheet, make the three errors on purpose, write one f-string about rows 8 to 10 on the handout.
 
-### S2, Wed 18 Nov: Shelves, cards and choices
+### S2, Wed 25 Nov: Lists, Dicts and If-Else
 
 **Question:** Which order lines are big?
 **Recall (5):** three S1 questions. **Warm-up (5):** write the Excel formula that multiplies and rounds; predict `print(quantity)` after `quantity = 12`. Then micro-cycles 25, break, worksheet 22, exit ticket 8, close 5.
@@ -275,9 +285,9 @@ Answers: len 7, sum 40, min 2, max 8; `[0]` 6, `[2]` 8, `[-1]` 6. The numbers 10
 **Exercises:** predict `quantities[2]` and `quantities[-1]`; label 6 and then 12 with the if rule; print "UK" or "Outside UK" from the card.
 **Handout errors:** index out of range, KeyError, missing colon or indent.
 **Exit ticket:** (1) predict `quantities[2]` (8). (2) write the UK / Outside UK rule (prints "UK").
-**Recall:** Thu 19 to Sun 22 Nov (4 days). **Homework:** add rows 8 to 10 from the S1 handout to the list and redo len, sum, min, max; one if rule about prices.
+**Recall:** Thu 26 to Sun 29 Nov (4 days). **Homework:** add rows 8 to 10 from the S1 handout to the list and redo len, sum, min, max; one if rule about prices.
 
-### S3, Mon 23 Nov: Let the loop do the walking
+### S3, Mon 30 Nov: Loops and Functions
 
 **Question:** Can one rule label every order line?
 **Recall (5):** three S2 questions. **Warm-up (5):** predict a list index and an if cell.
@@ -307,9 +317,9 @@ The traceback cell is a real three-level error: a loop calls a function that com
 **Exercises:** write `line_value(quantity, price)` with `return`; loop over 5 real lines and print each value; label each line with `order_size`; change the threshold from 12 to 50 and predict what changes. No counting here (S5 counts with `.sum()`).
 **Handout errors:** missing indent, missing `return` (you get `None`), calling a function before defining it.
 **Exit ticket:** (1) fix a function that prints instead of returning. (2) read a 3-level traceback and say which line broke.
-**Recall:** Tue 24 and Wed 25 Nov. **Homework:** `line_value` on the 5 handout lines; one function of her own with a return; open a blank Colab notebook, run `drive.mount("/content/drive")` once and accept the permission screen, so the pop-up does not surprise her in S4.
+**Recall:** Tue 1 and Wed 2 Dec. **Homework:** `line_value` on the 5 handout lines; one function of her own with a return; open a blank Colab notebook, run `drive.mount("/content/drive")` once and accept the permission screen, so the pop-up does not surprise her in S4.
 
-### S4, Thu 26 Nov: Cleaning day
+### S4, Thu 3 Dec: Cleaning Data with pandas
 
 **Question:** What does the data look like when it is clean, and how much did we sell?
 The heaviest session. It plans 80 minutes and stops at 90.
@@ -377,9 +387,9 @@ sales_clean.sort_values("revenue", ascending=False).head(10)
 **Exercises:** keep only Germany (1,514 rows); keep only lines with revenue above a value she picks.
 **Handout:** the `&` filter pattern, a cleaning checklist, `describe`, errors (file not found, KeyError after rename, `and` instead of `&`).
 **Exit ticket:** (1) what `shape` tells you ((105335, 8) at load, (101458, 10) at the end). (2) the Germany filter (1,514 rows).
-**Recall:** Fri 27 to Sun 29 Nov, one pandas question a day and one about months. **Homework:** re-run the notebook, write the cleaning log in her own words, try `describe`, bring one question about the giant order.
+**Recall:** Fri 4 to Sun 6 Dec, one pandas question a day and one about months. **Homework:** re-run the notebook, write the cleaning log in her own words, try `describe`, bring one question about the giant order.
 
-### S5, Mon 30 Nov: Who are the star products?
+### S5, Mon 7 Dec: Groupby and ABC Analysis
 
 **Question:** Which products bring most of the money?
 **Recall (5):** three S4 questions (one about months). **Warm-up (5):** the PivotTable steps for revenue by product.
@@ -419,9 +429,9 @@ product_value["abc_class"] = product_value["cumulative_share"].apply(abc_class)
 **Save:** `product_value.csv` to `work/` (used for Power BI in S7).
 **Handout errors:** forgetting `reset_index`, cumsum before sorting, using a lambda.
 **Exit ticket:** (1) which class is a product at 0.90? (B). (2) the 80/20 finding in one plain sentence.
-**Recall:** Tue 1 and Wed 2 Dec. **Homework:** finish any copy-alongs, write her own ABC sentence.
+**Recall:** Tue 8 and Wed 9 Dec. **Homework:** finish any copy-alongs, write her own ABC sentence.
 
-### S6, Thu 3 Dec: Make the numbers talk
+### S6, Thu 10 Dec: Merging Tables and Charts
 
 **Question:** How do we show the finding so a manager gets it in five seconds?
 **Recall (5):** three S5 questions. **Warm-up (5):** sketch on paper the chart you would show a manager, with labelled axes.
@@ -460,9 +470,9 @@ plt.show()
 **Case hunt:** explained in the last 5 minutes, due S8. She finds the case herself. The teacher card has two backup cases.
 **Handout:** the chart recipe (`figure`, `barh` or `plot`, `title`, `xlabel`, `ylabel`, `tight_layout`, `xticks(rotation=45)` for long labels, `show`), three chart mistakes, the seaborn pattern with its expected picture, and the case hunt template.
 **Exit ticket:** (1) your merge went from 3,066 to 3,107 rows. What happened and how do you fix it? (2) a finding-title for the daily chart.
-**Recall:** Fri 4 to Sun 6 Dec. **Homework:** finish the top 10 chart, the seaborn pattern, start the case hunt, install Power BI Desktop.
+**Recall:** Fri 11 to Sun 13 Dec. **Homework:** finish the top 10 chart, the seaborn pattern, start the case hunt, install Power BI Desktop.
 
-### S7, Mon 7 Dec: New tools, your own question
+### S7, Mon 14 Dec: SQL, Power BI, Project Plan
 
 **Question:** What question will you answer in your project?
 **Timing.** Block 1: recall 5, warm-up 5 (write one question a manager might ask), SQL taste 15, Power BI demo 7 (she watches and builds it at home), exit ticket 3. Block 2: what makes a good question 6, pick from the menu 6, fill `project_plan.md` 12, presentation guide 8, close 3. If she is behind, SQL and Power BI become the two self-study pages and all 70 minutes go to the project.
@@ -495,27 +505,27 @@ Answers: UK 1,591,694.50, Netherlands 58,182.55, EIRE 43,426.19, Germany 37,365.
 3. How big are cancellations, and which products get cancelled most? (`cancellations.csv`, 1,904 rows)
 4. A reorder point for the top 5 products, using lead time and safety stock she chooses. Label every assumption as an assumption.
 **Exit ticket:** (1) read a short SQL query and say what it returns. (2) your project question in one sentence, plus one column it needs.
-**Recall:** Tue 8 and Wed 9 Dec, with one SQL reading question. **Homework:** Power BI at home, finish the project plan, start the analysis.
+**Recall:** Tue 15 and Wed 16 Dec, with one SQL reading question. **Homework:** Power BI at home, finish the project plan, start the analysis.
 
-### S8, Thu 10 Dec: Detective work
+### S8, Thu 17 Dec: Project Work and Checks
 
 **Question:** her own.
 **Timing.** Block 1: case hunt talk 10 (2 minutes, linked to our data), project work 25. Block 2: project work 22, exit ticket 8, "what I found so far" in 3 sentences 5. The teacher uses the hint ladder only. No warm-up today.
 **Notebook (about 17 cells):** load `sales_clean.csv` and check the shape; a project checklist; her question in her own words; the columns she needs; the first analysis; a draft chart; the 3-sentence status.
 **Deck (7 slides):** cover, her question, case hunt talk, project checklist, how to check a number, Now in Colab, what I found so far.
 **Exit ticket:** (1) your question in one sentence. (2) one number you checked by hand, and how.
-**Recall:** Fri 11 to Sun 13 Dec (2 questions a day if she is behind). **Homework:** keep going; make a GitHub account and an empty public repository with `github_guide.md`; finish the case hunt.
+**Recall:** Fri 18 to Sun 20 Dec (2 questions a day if she is behind). **Homework:** keep going; make a GitHub account and an empty public repository with `github_guide.md`; finish the case hunt.
 
-### S9, Mon 14 Dec: Polish and publish
+### S9, Mon 21 Dec: Final Charts and GitHub
 
 **Question:** Can you say your finding in three sentences?
 **Timing.** Block 1: final charts and the 3-sentence conclusion (answer, evidence, recommendation) 25, write the finding and recommendation 8 (this is the exit ticket), hand out the reflection 2. Block 2: GitHub 12 (Colab File > Save a copy in GitHub, then the README in the browser), start the 3 slides from `presentation_template.pptx` 21, close 2.
 **README contents:** her question, the data credit, her finding, how to run it. Minimum if behind: the upload, one chart and one finding sentence.
 **Notebook (about 15 cells):** load and shape check; final chart checklist; the 3-sentence template; GitHub steps; README template; the slide template walk-through; the reflection questions.
 **Deck (7 slides):** cover, today's question, final chart checklist, GitHub in the browser, README template, the 3 slides, reflection.
-**Recall:** Tue 15 and Wed 16 Dec. **Homework:** finish the slides, rehearse once out loud, write the reflection.
+**Recall:** Tue 22 and Wed 23 Dec. **Homework:** finish the slides, rehearse once out loud, write the reflection.
 
-### S10, Thu 17 Dec: Showtime
+### S10, Thu 24 Dec: Final Presentation
 
 **Question:** Can you explain it like an analyst?
 **Timing.** Block 1: settle in 5, her presentation 5, interview-style Q&A 15, feedback 10 (two strengths, one thing to improve). Block 2: reflection review 15, retro (keep, stop, start) 10, January ideas 3, exit ticket 7.
@@ -523,13 +533,13 @@ Answers: UK 1,591,694.50, Netherlands 58,182.55, EIRE 43,426.19, Germany 37,365.
 **Q&A questions:** "Walk me through your project in 2 minutes." "Why did you remove those rows?" "What would you do with more time?" "How did you check your numbers?"
 **Deck (6 slides):** cover, agenda, Q&A, keep/stop/start, what next, thank-you.
 **Exit ticket:** (1) what can you do now that you could not do in November? (2) one thing you would do differently.
-**Recall:** none. `recall.md` is an optional January practice sheet with 3 questions and answers.
+**Recall:** none. `recall.pdf` is an optional January practice sheet with 3 questions and answers.
 
 ## 9. Course outline (`course_home/course_outline.docx` + `.pdf`)
 
-Max 4 pages. Black and white. Plain and professional. No logo, no school name, no instructor name, no email.
+Max 4 pages. Black and white. Plain and professional. No logo, no school name, no instructor name, no email. The layout follows a university course outline: a header block (title, dates, time, mode, level), Overview, Course Objectives, Assessment table, Schedule and Outline table (one row per lesson with date, bold title, topic bullets, the session question and any deadline), General Guide & Reading, Academic Honesty. Built by `build_course_docs.py`.
 
-1. **Header:** Course: Python for Supply Chain. Class dates 16/11/2026 to 17/12/2026. Online, 10 sessions, 15:00 SGT (14:00 WIB), 90-minute slot.
+1. **Header:** Course: Python for Supply Chain. Class dates 23/11/2026 to 10/12/2026. Online, 6 sessions, 20:00 to 21:00 WIB (21:00 to 22:00 SGT).
 2. **Overview:** one short paragraph: why Python for supply chain, and what she will do (clean real sales data, find which products matter, show it in clear charts, present one finding).
 3. **Objectives (5, testable):** read and fix common Python errors; load, check and clean a real CSV with pandas; summarise with groupby and sort products with ABC; make clear charts with matplotlib and seaborn; present a finding in 5 minutes, answer first.
 4. **Assessment:** participation and daily recall 20%, cold test 15%, project 30%, final presentation 20%, self-reflection 15%. One line: "This course is not graded. The weights show what matters most."
@@ -537,22 +547,26 @@ Max 4 pages. Black and white. Plain and professional. No logo, no school name, n
 6. **General guide:** the dataset citation, how to use the course home page, how and when to ask for help, how daily recall works.
 7. **Academic honesty:** short. Her work must show her own understanding. Credit every source and the dataset.
 
-## 10. Google Drive (what she sees)
+## 10. Google Drive and GitHub (what she sees)
+
+She gets notebooks, slides, handouts, recall and the course home through a private GitHub repository (`tools/5_learner_repo/assemble_repo.py`), opened with GitHub Desktop and VS Code. There is no Google Drive.
 
 ```
-Python for Supply Chain/
-  00_course_home/   course home, outline, glossary, templates and guides
-  data/             online_retail_ii_lesson.csv only
-  work/             her own files from S4: sales_clean.csv, cancellations.csv, product_value.csv
-  week_1/           S1, S2: student notebook, deck PDF, handout, recall
-  week_2/           S3, S4
-  week_3/           S5, S6
-  week_4/           S7, S8, S9, S10
+python-for-supply-chain/
+  README.md
+  course_home/                          outline, setup guide, course home, glossary, templates and guides
+  data/                                 online_retail_ii_lesson.csv and data_description.pdf
+  work/                                 her own files from S4 (not committed)
+  week_1_python_basics/                 S1, S2
+  week_2_functions_and_data_cleaning/   S3, S4
+  week_3_analysis_and_charts/           S5, S6
+  week_4_project_and_presentation/      S7, S8, S9, S10
+    sNN_name/                           notebook, deck.pdf, handout.pdf, recall.pdf
 ```
 
-Upload the day before each session: S1 by 15 Nov, S2 by 17 Nov, S3 by 22 Nov, S4 by 25 Nov, S5 by 29 Nov, S6 by 2 Dec, S7 by 6 Dec, S8 by 9 Dec, S9 by 13 Dec, S10 by 16 Dec. Course home, outline and data by 14 Nov. Write `PUSH_LIST.md` with this schedule.
+Release one week at a time, before its first class: week 1 now, week 2 before Mon 30 Nov, week 3 before Mon 7 Dec, week 4 before Mon 14 Dec.
 
-**Never upload:** `teacher_only/` (solutions, teacher cards, exit ticket answers, answer key, PPTX of decks, the tracker), the raw xlsx, `tools/`, `data/work/`.
+**Never put in her repository:** `teacher_only/` (solutions, teacher cards, exit ticket answers, answer key, PPTX of decks, the tracker), the raw xlsx, `tools/`, `data/work/`.
 
 ## 11. Build order
 
@@ -582,7 +596,7 @@ Cut in this order: (1) S7 SQL and Power BI become the two self-study pages. (2) 
 **Overload signal:** two exit tickets in a row under 50%. Slow down and drop the bonus parts.
 **She misses a session:** send the notebook and the solution walkthrough the same day. The next recall and warm-up (10 minutes) become the catch-up. If S4 is missed, build the clean table together on the shared screen.
 **Colab restarts:** every notebook from S5 starts with a load and shape check, so a restart costs one cell.
-**Before S1:** a 10-minute check by 13 Nov. She opens a shared Colab link, runs `print("hello")`, opens the Drive folder, and tests screen share.
+**Before S1:** a 10-minute check by 20 Nov. She opens a shared Colab link, runs `print("hello")`, opens the Drive folder, and tests screen share.
 
 ## 14. Environment
 

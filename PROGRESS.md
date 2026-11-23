@@ -2,61 +2,53 @@
 
 Where each part of the course stands, and where its materials are. Update the status column when something changes.
 
-Status: `built` = made and checked, `uploaded` = in her Drive, `taught` = class done.
+Status: `built` = made and checked, `released` = pushed to her GitHub repository, `taught` = class done.
 
 ## Course-wide
 
-| Part | Status | Materials | Upload by |
-|---|---|---|---|
-| Data | built | `data/online_retail_ii_lesson.csv`, `data/README.md`, `data/EXPLORATION.md` | 14 Nov |
-| Course home | built | `course_home/` (outline, course home, glossary, guides, templates) | 14 Nov |
-| Presentation template | built | `course_home/presentation_template.pptx` | 7 Dec |
-| Tech check | to do | Colab link, `print("hello")`, Drive folder, screen share | 13 Nov |
+| Part | Status | Materials |
+|---|---|---|
+| Data | built | `data/online_retail_ii_lesson.csv`, `data/data_description.pdf`, `data/EXPLORATION.md` |
+| Course home | built | `course_home/` (outline, course home, setup guide, glossary, guides, templates; PDF except `course_home.docx` and the template) |
+| Presentation template | built | `course_home/presentation_template.pptx` |
+| Laptop setup | to do | `course_home/setup_guide.pdf`: GitHub account, GitHub Desktop, Python 3.12, VS Code with the Python and Jupyter extensions, libraries |
 
 ## Sessions
 
-Each folder in `sessions/` has `student.ipynb`, `deck.pptx`, `deck.pdf`, `handout.pdf` and `recall.md`.
+Each folder in `sessions/` has `student.ipynb`, `deck.pptx`, `deck.pdf`, `handout.pdf` and `recall.pdf`. In her repository each notebook is renamed to the name on its slide, for example `s1_variables_data_types.ipynb`.
 
-| # | Session | Date | Folder | Status | Upload by | Drive folder |
-|---|---|---|---|---|---|---|
-| 1 | Hello, Python | Mon 16 Nov | `sessions/s01_hello_python/` | built | 15 Nov | week_1 |
-| 2 | Shelves, cards and choices | Wed 18 Nov | `sessions/s02_shelves_cards_choices/` | built | 17 Nov | week_1 |
-| 3 | Let the loop do the walking | Mon 23 Nov | `sessions/s03_let_loop_walk/` | built | 22 Nov | week_2 |
-| 4 | Cleaning day | Thu 26 Nov | `sessions/s04_cleaning_day/` | built | 25 Nov | week_2 |
-| 5 | Who are the star products? | Mon 30 Nov | `sessions/s05_star_products/` | built | 29 Nov | week_3 |
-| 6 | Make the numbers talk | Thu 3 Dec | `sessions/s06_numbers_talk/` | built | 2 Dec | week_3 |
-| 7 | New tools, your own question | Mon 7 Dec | `sessions/s07_new_tools/` | built | 6 Dec | week_4 |
-| 8 | Detective work | Thu 10 Dec | `sessions/s08_detective_work/` | built | 9 Dec | week_4 |
-| 9 | Polish and publish | Mon 14 Dec | `sessions/s09_polish_publish/` | built | 13 Dec | week_4 |
-| 10 | Showtime | Thu 17 Dec | `sessions/s10_showtime/` | built | 16 Dec | week_4 |
+| # | Session | Date | Folder | Status | Week folder in her repo |
+|---|---|---|---|---|---|
+| 1 | Variables, Data Types, Lists, Dicts and If-Else | Mon 23 Nov | `sessions/s01_variables_lists_if_else/` | built | week_1_python_basics |
+| 2 | Loops and Functions | Thu 26 Nov | `sessions/s02_loops_and_functions/` | built | week_1_python_basics |
+| 3 | Cleaning Data, Groupby and ABC Analysis | Mon 30 Nov | `sessions/s03_cleaning_groupby_abc/` | built | week_2_pandas_and_charts |
+| 4 | Merging Tables, Charts, SQL, Power BI and Project Plan | Thu 3 Dec | `sessions/s04_merge_charts_sql_project_plan/` | built | week_2_pandas_and_charts |
+| 5 | Project Work, Checks, Final Charts, GitHub and Reflection | Mon 7 Dec | `sessions/s05_project_work_charts_github/` | built | week_3_project_and_presentation |
+| 6 | Final Presentation | Thu 10 Dec | `sessions/s06_final_presentation/` | built | week_3_project_and_presentation |
 
-## Drive upload
+## GitHub delivery (learner repo)
 
-`python tools/5_drive/assemble_drive.py` makes `drive_package/Python for Supply Chain/` with only the learner files. Each notebook is renamed to the name on its slide, for example `s1_hello_python.ipynb`. Upload by the day before each session. Never upload `teacher_only/`, `tools/`, `data/raw/` or the `deck.pptx` files.
+She gets everything through a private repository, https://github.com/SBryanK/python-for-supply-chain, with GitHub Desktop, and runs the notebooks in VS Code on her laptop. There is no Google Drive and no Colab. The repo is a separate folder, `~/Documents/GitHub/python-for-supply-chain`, with its own history. `python tools/5_learner_repo/assemble_repo.py --week N` rebuilds it with weeks 1 to N; it copies only learner files and stops if a teacher, raw or Markdown file slips in. Release one week at a time: run it with the next N, commit, push. She clicks Fetch origin, then Pull origin.
+
+Current state: week 1 (S1, S2) released. Next: invite her as collaborator (needs her GitHub username), then release week 2 before Mon 30 Nov, week 3 before Mon 7 Dec.
 
 ## Where else to look
 
-- `PLAN.md`: the build spec for every session.
+- `PLAN.md`: the build spec for every session. The section "Changes of 21 Nov 2026" at the top overrides the text below it.
 - `tools/README.md`: the build scripts, one folder per part.
 - `teacher_only/` (local, not in git): solutions, teacher cards, exit tickets, answer key, teaching tracker, next steps.
 
-## Checks last run (4 Nov 2026)
+## Checks last run (21 Nov 2026)
 
-All 10 sessions are in the lecture style: decks with one visual anchor per slide, lean notebooks with an exercise ladder and Expected values. Handouts, answer key and teacher cards now read their exercise lists from the notebooks (`tools/4_handouts_and_docs/exercises.py`), so they always match. Notebooks 10/10 pass `build.py`, decks 11/11 pass `check_decks.py` with 0 audit warnings, handouts are 1 or 2 pages, the Drive package is refreshed.
+- Notebooks 10/10 pass `build.py` and 20/20 (student and solution) pass `test_env.py`. The 10 solutions also run clean inside the learner-repo layout with the relative paths `../../data/` and `../../work/`.
+- Decks 11/11 pass `check_decks.py` with 0 audit warnings. Handouts are 1 or 2 pages. `ruff` is clean over `tools/`.
+- Student notebooks and handouts carry no expected answers; the solutions, the answer key and the teacher cards do.
+- `fact_check.py` ended with `155/155 checks passed, 0 failed` on 18 Nov. It needs `data/work/` rebuilt from `data/raw/` (`convert_sheets.py`) to run again.
 
-## Audit 18 Nov 2026
+## Open (owner's call or action)
 
-Everything below was fixed the same day and re-checked:
-- Notebooks 20/20 pass `test_env.py` (student and solution). `build.py` now gives fixed cell ids, so a rebuild is byte-identical, and a blank (`____`) counts as an exercise even if Colab strips the tags. S1 was rebuilt from source.
-- Decks 11/11 pass `check_decks.py` with 0 warnings, and their content is unchanged after the lint clean-up.
-- `fact_check.py` ends with `155/155 checks passed, 0 failed` (raw file sha256 matches; `data/work/` deleted again).
-- Lint is clean (`ruff` E, F, W, B, UP, SIM over `tools/`, vendored `ppt_maker/` excluded). Dead helpers `bullets` and `text_h` removed from `deckkit.py`.
-- `PLAN.md` now allows the copyright line (owner's name) in the deck footer and says `nbclient`, not `nbconvert`.
-- The Drive package is rebuilt (55 files, no teacher files, identical to the notebooks in `sessions/`).
-
-Still open (owner's call or action):
-- Nothing is in Google Drive yet. Upload `drive_package/Python for Supply Chain/`, share it, and have her add a shortcut to My Drive (notebooks read `/content/drive/MyDrive/...`). Check that `work/` arrived.
-- The GitHub repo is public and holds answer numbers (`PLAN.md`, `data/EXPLORATION.md`). Make it private or move the numbers into `teacher_only/`.
-- `README.md` (owner-maintained) still says the CSV "will be committed when Phase 2 builds it".
-- Log S1 and S2 in `teacher_only/TEACHING_TRACKER.md` and mark the tech check.
-- Nothing has been opened in real Colab yet. Open S4 in Colab before Thu 26 Nov.
+- The build repo on GitHub is public and holds answer numbers (`PLAN.md`, `data/EXPLORATION.md`). Make it private or move the numbers into `teacher_only/`.
+- `README.md` (owner-maintained) still describes the old plan and says the CSV "will be committed when Phase 2 builds it".
+- Nothing has been run in VS Code on her Windows laptop yet. Do a test run in the first session: kernel choice, relative paths, `py -m pip install`.
+- A 60-minute slot (20:00 to 21:00 WIB) is shorter than the 75 minutes the sessions were planned for. Decide what to cut, using the cut order in `PLAN.md` section 13.
+- Log S1 and S2 in `teacher_only/TEACHING_TRACKER.md`.

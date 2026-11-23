@@ -1,5 +1,6 @@
-# macOS
+# macOS / editor
 .DS_Store
+.vscode/
 
 # Python
 __pycache__/
@@ -28,6 +29,3 @@ tools/3_slides/ppt_maker/ppt-maker/assets/images/
 
 # Teacher-only files: solutions, answer keys, review, tracker with learner scores (repo is public)
 teacher_only/
-
-# Learner-only Drive folder, made by tools/5_drive/assemble_drive.py
-drive_package/

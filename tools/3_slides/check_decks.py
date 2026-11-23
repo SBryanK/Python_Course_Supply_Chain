@@ -5,7 +5,7 @@ Lecture decks (keywords "lecture") may have 10 to 30 slides and use the read wor
 Checks the build-spec rules that can be checked without opening the slides:
 slide count, fonts, no photos, no names in slide text, no banned words, no
 exclamation marks, no em dashes, a speaker header and Bahasa Indonesia notes on
-every slide, a title on every content slide, a Now in Colab slide where the plan
+every slide, a title on every content slide, a Now in VS Code slide where the plan
 asks for one, and the audit.py warning count.
 
 Run:  python tools/3_slides/check_decks.py
@@ -46,7 +46,7 @@ def notes_text(slide):
     return slide.notes_slide.notes_text_frame.text
 
 
-def check(deck, expected_max=10, now_in_colab=False):
+def check(deck, expected_max=10, now_in_code=False):
     template = expected_max == 5
     problems = []
     prs = Presentation(deck)
@@ -76,12 +76,12 @@ def check(deck, expected_max=10, now_in_colab=False):
     if pictures:
         problems.append(f"{pictures} picture shapes (no photos allowed)")
 
-    has_colab = False
+    has_code_slide = False
     for i, slide in enumerate(prs.slides, 1):
         text = slide_text(slide)
         low = text.lower()
-        if "now in colab" in low:
-            has_colab = True
+        if "now in vs code" in low:
+            has_code_slide = True
         for word in BANNED:
             if word in low:
                 problems.append(f"slide {i}: banned word '{word}'")
@@ -102,8 +102,8 @@ def check(deck, expected_max=10, now_in_colab=False):
         if hits < 2:
             problems.append(f"slide {i}: notes do not look like Bahasa Indonesia")
 
-    if now_in_colab and not has_colab:
-        problems.append("no Now in Colab slide")
+    if now_in_code and not has_code_slide:
+        problems.append("no Now in VS Code slide")
     return n, problems
 
 
@@ -131,7 +131,7 @@ def main():
             n, problems = check(deck, expected_max=5)
         else:
             number = int(session[1:3])
-            n, problems = check(deck, expected_max=10, now_in_colab=number <= 8)
+            n, problems = check(deck, expected_max=10, now_in_code=number <= 6)
         warnings, warn_lines = audit(deck)
         status = "OK" if not problems else "FAIL"
         if problems:

@@ -51,7 +51,7 @@ def strip_speaker_tags(d):
                 shape._element.getparent().remove(shape._element)
 
 
-# ---------- Lecture look: cream, navy, one orange; theory on slides, practice in Colab ----------
+# ---------- Lecture look: cream, navy, one orange; theory on slides, practice in VS Code ----------
 
 from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
@@ -116,14 +116,12 @@ TOP = 1.45         # first content row under the title
 WHITE = "FFFFFF"
 MID = M + CW / 2   # horizontal centre of the content area
 
-NAMES = ["Hello, Python", "Shelves, cards, choices", "Let the loop walk", "Cleaning day", "Star products",
-         "Numbers talk", "New tools", "Detective work", "Polish and publish", "Showtime"]
-DATES = ["Mon 16 Nov", "Wed 18 Nov", "Mon 23 Nov", "Thu 26 Nov", "Mon 30 Nov", "Thu 3 Dec", "Mon 7 Dec",
-         "Thu 10 Dec", "Mon 14 Dec", "Thu 17 Dec"]
-QUESTIONS = ["What is one order line worth?", "Which order lines are big?", "Can one rule label every line?",
-             "What does clean data look like?", "Who are the star products?", "How do the numbers talk?",
-             "What will your project ask?", "Detective work on your question", "Can you say it in three sentences?",
-             "Explain it like an analyst"]
+NAMES = ["Variables, Lists and Rules", "Loops and Functions", "Cleaning, Groupby and ABC",
+         "Merge, Charts, SQL and Plan", "Project, Charts and GitHub", "Final Presentation"]
+DATES = ["Mon 23 Nov", "Thu 26 Nov", "Mon 30 Nov", "Thu 3 Dec", "Mon 7 Dec", "Thu 10 Dec"]
+QUESTIONS = ["What is a line worth, and which are big?", "Can one rule label every line?",
+             "What is clean data, and who are the stars?", "How do numbers talk, and what is your plan?",
+             "Are your numbers checked and on GitHub?", "Explain it like an analyst"]
 
 
 def cols(n, gap=0.3, w=CW, x=M):
@@ -267,11 +265,11 @@ def route_cover(d, title, subtitle, date, names, notes, seconds=20):
 
 
 def route_map(d, s, text, highlight=None, done=None):
-    """The ten sessions as a road going up; the highlighted stop is big and orange."""
+    """The six sessions as a road going up; the highlighted stop is big and orange."""
     highlight = highlight or d.session
     done = d.session if done is None else done
     import math
-    pts = [(1.0 + i * (SLIDE_W - 2.0) / 9, 5.45 + 0.42 * math.sin(i * 0.95)) for i in range(10)]
+    pts = [(1.2 + i * (SLIDE_W - 2.4) / 5, 5.45 + 0.42 * math.sin(i * 1.1)) for i in range(6)]
     for (x1, y1), (x2, y2) in zip(pts, pts[1:], strict=False):
         d.line(s, x1, y1, x2, y2, color=SKY, width=2.5, dash=True)
     for i, (x, y) in enumerate(pts, 1):
@@ -291,7 +289,7 @@ def route_map(d, s, text, highlight=None, done=None):
 def thanks_slide(d, lines, notes, seconds=20):
     """Closing slide: thank you, the next session on its own lines, and the road with the next stop lit.
 
-    After the last session the road is complete and stop 10 is lit as the finish.
+    After the last session the road is complete and stop 6 is lit as the finish.
     """
     s = d.new_slide()
     d.text(s, M, 0.9, CW, 1.1, "Thank you", size=64, bold=True, head=True, spacing=1.0, name="thanks")
@@ -299,10 +297,10 @@ def thanks_slide(d, lines, notes, seconds=20):
                                {"text": lines[1], "size": 26, "bold": True, "after": 4},
                                {"text": lines[2], "color": MUTED}],
            size=20, color=NAVY, name="next")
-    if d.session < 10:
+    if d.session < 6:
         route_map(d, s, "next", highlight=d.session + 1, done=d.session)
     else:
-        route_map(d, s, "finish", highlight=10, done=10)
+        route_map(d, s, "finish", highlight=6, done=6)
     copyright_line(d, s, right=SLIDE_W - M)
     d.notes(s, notes, "Bryan", seconds)
     return s

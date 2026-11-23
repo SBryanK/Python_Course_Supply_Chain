@@ -1,157 +1,183 @@
 from nbkit import md, code, task
 
 cells = [
-    md("""# Session 2: Shelves, cards and choices
+    md("""# Session 2: Loops and Functions
 
-Which order lines are big? Our data records one line at a time, so "big" means one big line."""),
+Can one rule label every order line?"""),
 
-    md("## Lists"),
+    md("## For loops"),
     code('''quantities = [6, 6, 8, 6, 6, 2, 6]
 
-print(quantities[0])
-print(quantities[-1])'''),
+for quantity in quantities:
+    print(quantity)'''),
 ]
 
-cells += task("predict", "What is `quantities[2]`? And `quantities[5]`? Guess first.",
+cells += task("predict", "How many times does `done` print? Guess first.",
               '''# My guess:
-print(quantities[2])
-print(quantities[5])''')
+for quantity in quantities:
+    print(quantity * 2)
+print("done")''')
 
 cells += [
-    md("## Count, total, smallest, largest"),
-    code('''print(len(quantities))
-print(sum(quantities))
-print(min(quantities), max(quantities))'''),
+    md("## Functions"),
+    code('''def order_size(quantity):
+    if quantity >= 100:
+        return "big"
+    elif quantity >= 12:
+        return "medium"
+    else:
+        return "small"
+
+print(order_size(6))
+print(order_size(250))'''),
 ]
 
-cells += task("fill", "The average quantity is the total divided by the count. Expected: `5.71`",
-              '''average_quantity = round(____(quantities) / ____(quantities), 2)
-print(average_quantity)''',
-              '''average_quantity = round(sum(quantities) / len(quantities), 2)
-print(average_quantity)''')
-
-cells += [
-    md("## Dictionaries"),
-    code('''order_line = {
-    "stock_code": "85123A",
-    "description": "WHITE HANGING HEART T-LIGHT HOLDER",
-    "quantity": 6,
-    "price": 2.55,
-    "country": "United Kingdom",
-}
-
-print(order_line["quantity"])'''),
-]
-
-cells += task("fill", "The value of this line, from the card. Expected: `15.3`",
-              '''line_value = round(order_line[____] * order_line[____], 2)
-print(line_value)''',
-              '''line_value = round(order_line["quantity"] * order_line["price"], 2)
-print(line_value)''')
-
-cells += task("fix", "This asks for a position that does not exist. Fix it so it prints the last quantity, `6`.",
-              "print(quantities[7])",
-              "print(quantities[-1])")
-
-cells += task("fix", "This key is spelled wrong. Fix it so it prints `2.55`.",
-              'print(order_line["Price"])',
-              'print(order_line["price"])')
-
-cells += [
-    md("## Comparisons and if rules\n\nThe numbers 100 and 12 are teaching numbers, not business rules."),
-    code('''quantity = order_line["quantity"]
-
-if quantity >= 100:
-    print("Big order line")
-elif quantity >= 12:
-    print("Medium order line")
-else:
-    print("Small order line")'''),
-]
-
-cells += task("predict", "Set `quantity` to 12. Which line prints? Guess first.",
+cells += task("predict", "This function prints but does not return. What is saved in `answer`? Guess first.",
               '''# My guess:
-quantity = 12
+def size_with_print(quantity):
+    print("small")
 
-if quantity >= 100:
-    print("Big order line")
-elif quantity >= 12:
-    print("Medium order line")
-else:
-    print("Small order line")''')
+answer = size_with_print(6)
+print(answer)''')
 
-cells += task("write", "Print `UK` if the card's country is United Kingdom, else `Outside UK`. Expected: `UK`",
-              "# Your rule here\n",
-              '''if order_line["country"] == "United Kingdom":
-    print("UK")
-else:
-    print("Outside UK")''')
+cells += task("fill", "Label every quantity in the list. Expected: `6 units -> small` and so on, 7 lines",
+              '''for quantity in ____:
+    label = ____(quantity)
+    print(f"{quantity} units -> {label}")''',
+              '''for quantity in quantities:
+    label = order_size(quantity)
+    print(f"{quantity} units -> {label}")''')
 
-cells += task("write", "Add rows 8 to 10 to the list: 6, 6 and 6. Use `quantities + [...]`. Then print the new "
-              "length and total. Expected: `10` and `58`",
-              '''quantities = ____
-print(len(quantities))
-print(sum(quantities))''',
-              '''quantities = quantities + [6, 6, 6]
-print(len(quantities))
-print(sum(quantities))''')
+cells += task("fill", "A function that returns the value of a line, rounded to 2 decimals. Expected: `15.3`",
+              '''def line_value(quantity, price):
+    ____ round(quantity * price, 2)
 
-cells += task("write", "A price rule: print `Cheap` if the price is below 3, else `Not cheap`. Use the card. "
-              "Expected: `Cheap`",
-              "# Your price rule here\n",
-              '''if order_line["price"] < 3:
-    print("Cheap")
-else:
-    print("Not cheap")''')
+print(line_value(6, 2.55))''',
+              '''def line_value(quantity, price):
+    return round(quantity * price, 2)
 
-cells += task("case", "The warehouse packs a line in a big box when the quantity is 24 or more, else a small box. "
-              "Make a card for the line with code `22752` (SET 7 BABUSHKA NESTING BOXES, 2 units at 7.65), "
-              "and print which box it needs. Expected: `22752: small box`",
-              '''babushka = {
-    "stock_code": ____,
-    "quantity": ____,
-    "price": ____,
-}
+print(line_value(6, 2.55))''')
 
-# Your box rule here
+cells += task("fix", "The loop body is not indented. Fix it so it prints the 7 quantities.",
+              '''for quantity in quantities:
+print(quantity)''',
+              '''for quantity in quantities:
+    print(quantity)''')
 
-# My sentence for the warehouse:''',
-              '''babushka = {
-    "stock_code": "22752",
-    "quantity": 2,
-    "price": 7.65,
-}
+cells += task("fix", "This is a real traceback: one quantity is text. Read it from the bottom, then fix the list. "
+              "Expected: `small`, `medium`, `small`",
+              '''mixed_quantities = [6, "12", 8]
 
-if babushka["quantity"] >= 24:
-    print(f'{babushka["stock_code"]}: big box')
-else:
-    print(f'{babushka["stock_code"]}: small box')
+for quantity in mixed_quantities:
+    print(order_size(quantity))''',
+              '''mixed_quantities = [6, 12, 8]   # 12 is a number now
 
-# My sentence for the warehouse: the babushka line has only 2 units, so a small box is enough.''')
+for quantity in mixed_quantities:
+    print(order_size(quantity))''')
+
+cells += [
+    md("## Real order lines\n\nEach line is a dictionary, and the list holds the cards."),
+    code('''order_lines = [
+    {"description": "WHITE HANGING HEART T-LIGHT HOLDER", "quantity": 6, "price": 2.55},
+    {"description": "WHITE METAL LANTERN", "quantity": 6, "price": 3.39},
+    {"description": "CREAM CUPID HEARTS COAT HANGER", "quantity": 8, "price": 2.75},
+    {"description": "KNITTED UNION FLAG HOT WATER BOTTLE", "quantity": 6, "price": 3.39},
+    {"description": "RED WOOLLY HOTTIE WHITE HEART.", "quantity": 6, "price": 3.39},
+]
+
+for line in order_lines:
+    print(line["description"])'''),
+]
+
+cells += task("write", "Loop over the five lines and print the value of each with `line_value`. "
+              "Expected: `15.3`, `20.34`, `22.0`, `20.34`, `20.34`",
+              "# Your loop here\n",
+              '''for line in order_lines:
+    print(line_value(line["quantity"], line["price"]))''')
+
+cells += task("write", "Change `order_size` so medium starts at 50, then label 6, 12, 99, 100 and 1930. "
+              "Expected: `small`, `small`, `medium`, `big`, `big`",
+              '''def order_size(quantity):
+    ____
+
+for quantity in [6, 12, 99, 100, 1930]:
+    print(order_size(quantity))''',
+              '''def order_size(quantity):
+    if quantity >= 100:
+        return "big"
+    elif quantity >= 50:
+        return "medium"
+    else:
+        return "small"
+
+for quantity in [6, 12, 99, 100, 1930]:
+    print(order_size(quantity))''')
+
+cells += task("write", "Write `is_uk(country)` that returns `True` for United Kingdom and `False` for any other "
+              "country. Expected: `True`, `False`",
+              '''def is_uk(country):
+    ____
+
+print(is_uk("United Kingdom"))
+print(is_uk("Germany"))''',
+              '''def is_uk(country):
+    if country == "United Kingdom":
+        return True
+    else:
+        return False
+
+print(is_uk("United Kingdom"))
+print(is_uk("Germany"))''')
+
+cells += task("case", "Invoice 540815 is a real big order with three lines: 1930 units at 2.55, 2000 at 1.85 and "
+              "3114 at 2.10. For each line, print its size and its value. "
+              "Expected: `1930 units: big, 4921.5 pounds`, then `3700.0` and `6539.4`",
+              '''big_order = [
+    {"quantity": 1930, "price": 2.55},
+    {"quantity": 2000, "price": 1.85},
+    {"quantity": 3114, "price": 2.10},
+]
+
+for line in big_order:
+    ____
+
+# My sentence for the manager:''',
+              '''big_order = [
+    {"quantity": 1930, "price": 2.55},
+    {"quantity": 2000, "price": 1.85},
+    {"quantity": 3114, "price": 2.10},
+]
+
+for line in big_order:
+    size = order_size(line["quantity"])
+    value = line_value(line["quantity"], line["price"])
+    print(f"{line['quantity']} units: {size}, {value} pounds")
+
+# My sentence for the manager: all three lines are big, and the biggest line is worth about 6,540 pounds.''')
 
 cells += [md("## Extra (homework)")]
 
-cells += task("extra", "Change the card's country to Germany, then run your UK rule again. Expected: `Outside UK`",
-              '''order_line["country"] = ____
+cells += task("extra", "Write your own function with a `return`: `with_tax(price)` gives the price plus 20%, "
+              "rounded to 2 decimals. Expected: `3.06`",
+              '''def with_tax(price):
+    ____
 
-# Your UK rule again''',
-              '''order_line["country"] = "Germany"
+print(with_tax(2.55))''',
+              '''def with_tax(price):
+    return round(price * 1.2, 2)
 
-if order_line["country"] == "United Kingdom":
-    print("UK")
-else:
-    print("Outside UK")''')
+print(with_tax(2.55))''')
 
-cells += task("extra", "How many different values are in the list? Use `set()`, which keeps each value once, "
-              "and `len`. Expected: `3`",
-              '''different = ____
-print(different)''',
-              '''different = len(set(quantities))
-print(different)''')
+cells += task("extra", "Before Session 3: check that pandas works. Run the cell. It must print a version number, "
+              "not an error.",
+              '''import pandas as pd
+
+print(pd.__version__)''')
 
 SESSION = {
-    "folder": "s02_shelves_cards_choices",
+    "folder": "s02_loops_and_functions",
     "cells": cells,
-    "expect": ["8\n2", "7\n40\n2 8", "5.71", "15.3", "2.55", "Small order line", "Medium order line", "UK", "10\n58",
-               "Cheap", "22752: small box", "Outside UK"],
+    "expect": ["12\n12\n16\n12\n12\n4\n12\ndone", "small\nbig", "None", "6 units -> small", "15.3",
+               "small\nmedium\nsmall", "15.3\n20.34\n22.0\n20.34\n20.34", "small\nsmall\nmedium\nbig\nbig",
+               "True\nFalse", "1930 units: big, 4921.5 pounds", "3700.0", "6539.4", "3.06"],
 }

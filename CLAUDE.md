@@ -1,6 +1,6 @@
 # Python for Supply Chain
 
-A 10-session beginner Python course for one learner, Michella (16 Nov to 17 Dec 2026, Google Colab).
+A 6-session beginner Python course for one learner, Michella (23 Nov to 10 Dec 2026, VS Code).
 
 Read first:
 - `PLAN.md`: the build spec (numbers, sessions, style rules).

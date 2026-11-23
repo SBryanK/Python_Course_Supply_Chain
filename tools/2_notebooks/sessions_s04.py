@@ -1,183 +1,279 @@
-from nbkit import md, code, task, DRIVE_DATA, DRIVE_WORK
+from nbkit import md, code, task, WORK_DIR
 
 cells = [
-    md("""# Session 4: Cleaning day
+    md("""# Session 4: Merging Tables, Charts, SQL, Power BI and Project Plan
 
-What does clean data look like, and how much did we really sell?
+How do we show the finding so a manager gets it in five seconds, and what question will you answer in your project?"""),
 
-*Data: Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0.*"""),
-
-    md("## Load"),
+    md("## Load your tables\n\nThe shapes must be `(101458, 10)` and `(3066, 4)`."),
     code(f'''import pandas as pd
-from google.colab import drive
+import matplotlib.pyplot as plt
 
-drive.mount("/content/drive")
-sales = pd.read_csv("{DRIVE_DATA}")
-sales.head()'''),
+sales_clean = pd.read_csv("{WORK_DIR}sales_clean.csv")
+sales_clean["invoice_date"] = pd.to_datetime(sales_clean["invoice_date"])   # a CSV forgets dates
+product_value = pd.read_csv("{WORK_DIR}product_value.csv")
 
-    md("## Look first"),
+print(sales_clean.shape)
+print(product_value.shape)'''),
+
+    md("## Merge: your VLOOKUP\n\nFirst try: a names table with every pair of code and description."),
+    code('''names_both = sales_clean[["stock_code", "description"]].drop_duplicates()
+print(len(product_value))'''),
 ]
 
-cells += task("predict", "What will `sales.shape` print? Guess first.", "# My guess:\nsales.shape")
-
-cells += [
-    code("sales.info()"),
-    code("sales.isna().sum()"),
-]
-
-cells += task("write", "Percent of rows with no customer ID, rounded to 1 decimal. Expected: `34.4`",
-              '''missing_pct = ____
-missing_pct''',
-              '''empty_ids = sales["Customer ID"].isna().sum()
-missing_pct = round(100 * empty_ids / len(sales), 1)
-missing_pct''')
-
-cells += [
-    md("## Short names"),
-    code('''new_names = {
-    "Invoice": "invoice",
-    "StockCode": "stock_code",
-    "Description": "description",
-    "Quantity": "quantity",
-    "InvoiceDate": "invoice_date",
-    "Price": "price",
-    "Customer ID": "customer_id",
-    "Country": "country",
-}
-sales = sales.rename(columns=new_names)
-sales.head(3)'''),
-]
-
-cells += task("fill", "Rows per country, biggest first.",
-              'sales["country"].____().head(5)',
-              'sales["country"].value_counts().head(5)')
-
-cells += [
-    md("""## The cleaning log
-
-| Step | Rows left | Why |
-|---|---|---|
-| Start | 105,335 | |
-| Drop duplicates | | |
-| Remove cancelled invoices | | |
-| Quantity above 0 | | |
-| Price above 0 | | |
-| Real products only | | |
-| Remove the giant order | | |"""),
-
-    md("## Clean step by step"),
-    code('''is_cancelled = sales["invoice"].str.startswith("C")
-cancellations = sales[is_cancelled]          # kept for the project later
-
-sales_clean = sales.drop_duplicates()
-print(len(sales_clean))
-
-sales_clean = sales_clean[~sales_clean["invoice"].str.startswith("C")]
-print(len(sales_clean))'''),
-]
-
-cells += task("predict", "How many rows have a quantity of 0 or less now? More or fewer than 1,000?",
+cells += task("predict", "After this merge, will the table have more, fewer or the same 3,066 rows? Guess first.",
               '''# My guess:
-len(sales_clean[sales_clean["quantity"] <= 0])''')
-
-cells += task("fill", "Quantity above 0, then price above 0. Expected: `102257`, `101933`",
-              '''sales_clean = sales_clean[sales_clean["quantity"] ____ 0]
-print(len(sales_clean))
-
-sales_clean = sales_clean[sales_clean["price"] ____ 0]
-print(len(sales_clean))''',
-              '''sales_clean = sales_clean[sales_clean["quantity"] > 0]
-print(len(sales_clean))
-
-sales_clean = sales_clean[sales_clean["price"] > 0]
-print(len(sales_clean))''')
-
-cells += task("write", "Real products only: the stock code starts with a digit. Expected: `101459`",
-              '''sales_clean = ____
-print(len(sales_clean))''',
-              '''first_character = sales_clean["stock_code"].str[0]
-sales_clean = sales_clean[first_character.str.isdigit()]
-print(len(sales_clean))''')
-
-cells += task("fix", "German rows with quantity above 100. Expected: `6`",
-              '''big_german = sales_clean[sales_clean["country"] == "Germany" and sales_clean["quantity"] > 100]
-len(big_german)''',
-              '''big_german = sales_clean[(sales_clean["country"] == "Germany") & (sales_clean["quantity"] > 100)]
-len(big_german)''')
+merged_first = product_value.merge(names_both, on="stock_code", how="left")
+print(len(merged_first))''')
 
 cells += [
-    md("## New columns"),
-    code('''sales_clean = sales_clean.copy()
-sales_clean["revenue"] = sales_clean["quantity"] * sales_clean["price"]
-sales_clean["invoice_date"] = pd.to_datetime(sales_clean["invoice_date"])
-sales_clean["month"] = sales_clean["invoice_date"].dt.to_period("M")
-sales_clean.head()'''),
-    code('sales_clean.sort_values("revenue", ascending=False).head(10)'),
+    code('''extra_rows = merged_first[merged_first["stock_code"].duplicated()]
+print(len(extra_rows))
 
-    md("## The giant order"),
-    code('''giant_rows = sales[sales["invoice"].isin(["541431", "C541433"])]
-giant_rows'''),
+product_names = sales_clean[["stock_code", "description"]].drop_duplicates(subset="stock_code")
+product_value = product_value.merge(product_names, on="stock_code", how="left")
+print(len(product_value))   # must be 3066 again'''),
 ]
 
-cells += task("write", "Remove invoice 541431, with a comment that says why. Expected: `(101458, 10)`",
-              '''sales_clean = ____
-sales_clean.shape''',
-              '''sales_clean = sales_clean[sales_clean["invoice"] != "541431"]   # cancelled 16 minutes later
-sales_clean.shape''')
-
-cells += task("write", "Total revenue, rounded to 2 decimals. Expected: `1876534.04`",
-              '''total_revenue = ____
-total_revenue''',
-              '''total_revenue = round(sales_clean["revenue"].sum(), 2)
-total_revenue''')
+cells += task("fill", "Show the top 3 products with their names. Expected: REGENCY CAKESTAND 3 TIER on top",
+              'product_value[["description", ____]].____(3)',
+              'product_value[["description", "revenue"]].head(3)')
 
 cells += [
-    md("## Save"),
-    code(f'''sales_clean.to_csv("{DRIVE_WORK}sales_clean.csv", index=False)
-cancellations.to_csv("{DRIVE_WORK}cancellations.csv", index=False)
-print("Saved two files in your work folder")'''),
+    md("## Bar and line charts\n\nThe title says the finding, not the chart type."),
+    code('''top10 = product_value.head(10).sort_values("revenue")
+
+plt.figure(figsize=(10, 5))
+plt.barh(top10["description"], top10["revenue"])
+plt.title("The top 10 products are only 9.6% of revenue")
+plt.xlabel("Revenue (pounds)")
+plt.tight_layout()
+plt.show()'''),
 ]
 
-cells += task("write", "Only the rows from Germany, saved as `germany_sales`. Expected: `(1514, 10)`",
-              '''germany_sales = ____
-germany_sales.shape''',
-              '''germany_sales = sales_clean[sales_clean["country"] == "Germany"]
-germany_sales.shape''')
+cells += task("fix", "This chart has no title, no labels, and one wrong column name (`Description`). Fix it so it draws.",
+              '''top5 = product_value.head(5).sort_values("revenue")
 
-cells += task("case", "The German warehouse asks: how many orders, and the average revenue per order? "
-              "Expected: `79` orders, `472.98` per order",
-              '''german_orders = ____
-revenue_per_order = ____
-print(german_orders, revenue_per_order)
+plt.figure(figsize=(10, 4))
+plt.barh(top5["Description"], top5["revenue"])
+plt.tight_layout()
+plt.show()''',
+              '''top5 = product_value.head(5).sort_values("revenue")
 
-# My sentence for the warehouse:''',
-              '''german_orders = germany_sales["invoice"].nunique()
-revenue_per_order = round(germany_sales["revenue"].sum() / german_orders, 2)
-print(german_orders, revenue_per_order)
+plt.figure(figsize=(10, 4))
+plt.barh(top5["description"], top5["revenue"])
+plt.title("Five products bring about 7% of revenue")
+plt.xlabel("Revenue (pounds)")
+plt.ylabel("Product")
+plt.tight_layout()
+plt.show()''')
 
-# My sentence for the warehouse: Germany placed 79 orders, worth about 473 pounds each.''')
+cells += [
+    code('''sales_clean["invoice_day"] = sales_clean["invoice_date"].dt.date
+daily_revenue = sales_clean.groupby("invoice_day")["revenue"].sum()
+print(len(daily_revenue))'''),
+]
 
-cells += [md("## Extra (homework)")]
+cells += task("fill", "Draw the daily line chart with a finding title and two axis labels, then print the best day and its revenue. "
+              "Expected: `2010-12-07` and `81454.99`",
+              '''plt.figure(figsize=(10, 4))
+plt.____(daily_revenue.index, daily_revenue.values)
+plt.title(____)
+plt.xlabel("Day")
+plt.ylabel("Revenue (pounds)")
+plt.tight_layout()
+plt.show()
 
-cells += task("extra", "Median price, from `describe()`. Expected: `2.46`",
-              '''print(sales_clean["price"].describe())
+print(daily_revenue.idxmax(), round(daily_revenue.max(), 2))''',
+              '''plt.figure(figsize=(10, 4))
+plt.plot(daily_revenue.index, daily_revenue.values)
+plt.title("Revenue peaked in the first week of December")
+plt.xlabel("Day")
+plt.ylabel("Revenue (pounds)")
+plt.tight_layout()
+plt.show()
 
-median_price = ____
-median_price''',
-              '''print(sales_clean["price"].describe())
+print(daily_revenue.idxmax(), round(daily_revenue.max(), 2))''')
 
-median_price = sales_clean["price"].median()
-median_price''')
+cells += task("case", "A sales manager wants to visit one country outside the UK. Show the top 5 countries outside "
+              "the UK in a bar chart with a finding title, and print the top one. Expected: `Netherlands 58182.55`",
+              '''revenue_by_country = sales_clean.groupby("country")["revenue"].sum()
+outside_uk = ____
+top_countries = ____
 
-cells += task("extra", "Rows with `HEART` in the description. Expected: `10816`",
-              '''heart_rows = ____
-heart_rows''',
-              '''heart_rows = sales_clean["description"].str.contains("HEART").sum()
-heart_rows''')
+# Your chart here''',
+              '''revenue_by_country = sales_clean.groupby("country")["revenue"].sum()
+outside_uk = revenue_by_country[revenue_by_country.index != "United Kingdom"]
+top_countries = outside_uk.sort_values(ascending=False).head(5)
+print(top_countries.index[0], round(top_countries.iloc[0], 2))
+
+top_sorted = top_countries.sort_values()
+plt.figure(figsize=(8, 4))
+plt.barh(top_sorted.index, top_sorted.values)
+plt.title("Outside the UK, the Netherlands and Ireland lead")
+plt.xlabel("Revenue (pounds)")
+plt.ylabel("Country")
+plt.tight_layout()
+plt.show()''')
+
+cells += [
+    md("## SQL: ask a database\n\nSQLite lives inside Python, so there is nothing to install."),
+    code('''import sqlite3
+
+columns_for_sql = ["invoice", "stock_code", "description", "quantity", "price", "country", "revenue"]
+sql_table = sales_clean[columns_for_sql]
+
+connection = sqlite3.connect(":memory:")
+sql_table.to_sql("sales", connection, index=False)'''),
+]
+
+cells += task("predict", "Read the query first. What will it return: how many rows, which columns? Then run it.",
+              '''# My guess:
+query = """
+SELECT country, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY country
+ORDER BY total_revenue DESC
+LIMIT 5
+"""
+pd.read_sql_query(query, connection)''')
+
+cells += task("fill", "Total revenue of Germany (`WHERE` and single quotes), and the 3 rows with the biggest revenue. "
+              "Expected: `37365.63`, and invoice `540815` with `6539.4`",
+              '''query_de = """
+SELECT SUM(revenue) AS germany_revenue
+FROM sales
+____ country = ____
+"""
+print(pd.read_sql_query(query_de, connection))
+
+query_top3 = """
+SELECT invoice, description, revenue
+FROM sales
+ORDER BY revenue ____
+LIMIT ____
+"""
+pd.read_sql_query(query_top3, connection)''',
+              '''query_de = """
+SELECT SUM(revenue) AS germany_revenue
+FROM sales
+WHERE country = 'Germany'
+"""
+print(pd.read_sql_query(query_de, connection))
+
+query_top3 = """
+SELECT invoice, description, revenue
+FROM sales
+ORDER BY revenue DESC
+LIMIT 3
+"""
+pd.read_sql_query(query_top3, connection)''')
+
+cells += task("fix", "This query forgot which table to ask. Fix it. Expected: `1876534.04`",
+              '''query = """
+SELECT ROUND(SUM(revenue), 2) AS total_revenue
+"""
+pd.read_sql_query(query, connection)''',
+              '''query = """
+SELECT ROUND(SUM(revenue), 2) AS total_revenue
+FROM sales
+"""
+pd.read_sql_query(query, connection)''')
+
+cells += task("write", "How many different orders did Germany place (`COUNT(DISTINCT invoice)`), and how many countries "
+              "are in the data? Expected: `79` and `31`",
+              '''query_orders = """
+____
+"""
+print(pd.read_sql_query(query_orders, connection))
+print(sales_clean["country"].nunique())''',
+              '''query_orders = """
+SELECT COUNT(DISTINCT invoice) AS german_orders
+FROM sales
+WHERE country = 'Germany'
+"""
+print(pd.read_sql_query(query_orders, connection))
+print(sales_clean["country"].nunique())''')
+
+cells += task("case", "Menu option 2 starts here. The top 5 products of the Netherlands by revenue, in SQL. "
+              "Expected: `ROUND SNACK BOXES SET OF4 WOODLAND` on top with `1958.4`",
+              '''query = """
+SELECT description, SUM(revenue) AS total_revenue
+FROM sales
+____
+"""
+pd.read_sql_query(query, connection)''',
+              '''query = """
+SELECT description, SUM(revenue) AS total_revenue
+FROM sales
+WHERE country = 'Netherlands'
+GROUP BY description
+ORDER BY total_revenue DESC
+LIMIT 5
+"""
+pd.read_sql_query(query, connection)''')
+
+cells += [
+    md("""## Power BI, Case Hunt and Your Project Plan
+
+**Power BI (at home):** Open Power BI Desktop, load `product_value.csv`, make one bar chart and one total revenue card, save and send a screenshot.
+
+**Case hunt (due Session 5):** Find one real supply chain case and answer the five points in `case_hunt_template.pdf`.
+
+**Project menu (choose one or write your own in `project_plan.pdf`):**
+1. Is class A revenue steady month to month?
+2. Which country outside the UK buys the most, and what are its top 5 products?
+3. How big are cancellations, and which products get cancelled most? (`cancellations.csv`)
+4. A reorder point for the top 5 products, with your own lead time and safety stock assumptions.
+
+- **My question:**
+- **Columns I need:**
+- **Steps:**
+- **The chart I expect:**
+- **The decision it helps:**"""),
+    code("print(list(sales_clean.columns))"),
+
+    md("## Extra (homework)"),
+]
+
+cells += task("extra", "The same top 5 countries outside the UK with `seaborn.barplot`.",
+              '''import seaborn as sns
+
+top_table = top_countries.reset_index()
+# Your seaborn chart here''',
+              '''import seaborn as sns
+
+top_table = top_countries.reset_index()
+sns.barplot(data=top_table, x="revenue", y="country")
+plt.title("Outside the UK, the Netherlands and Ireland lead")
+plt.xlabel("Revenue (pounds)")
+plt.ylabel("Country")
+plt.tight_layout()
+plt.show()''')
+
+cells += task("extra", "Revenue per country for countries with more than 30000 pounds only, using `HAVING` in SQL. "
+              "Expected: 5 countries (`France` at the bottom)",
+              '''query = """
+SELECT country, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY country
+____
+ORDER BY total_revenue DESC
+"""
+pd.read_sql_query(query, connection)''',
+              '''query = """
+SELECT country, SUM(revenue) AS total_revenue
+FROM sales
+GROUP BY country
+HAVING total_revenue > 30000
+ORDER BY total_revenue DESC
+"""
+pd.read_sql_query(query, connection)''')
 
 SESSION = {
-    "folder": "s04_cleaning_day",
+    "folder": "s04_merge_charts_sql_project_plan",
     "cells": cells,
-    "expect": ["(105335, 8)", "34.4", "104360", "102471", "102257", "101933", "101459", "(101458, 10)",
-               "1876534.04", "Saved two files", "(1514, 10)", "79 472.98", "2.46", "10816"],
+    "expect": ["(101458, 10)", "(3066, 4)", "3107", "41", "3066", "REGENCY CAKESTAND 3 TIER", "68", "2010-12-07",
+               "81454.99", "Netherlands 58182.55", "United Kingdom", "37365.63", "540815", "6539.4",
+               "1876534.04", "79", "31", "ROUND SNACK BOXES SET OF4 WOODLAND", "1958.4", "France"],
 }

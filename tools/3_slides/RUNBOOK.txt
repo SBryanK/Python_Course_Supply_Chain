@@ -6,12 +6,12 @@ SETUP
   export MPLCONFIGDIR="${TMPDIR:-/tmp}/mplconfig"  # only for decks that draw charts (S5, S6)
 
 BUILD
-  One deck:    python tools/3_slides/s01_deck.py       -> sessions/s01_hello_python/deck.pptx
+  One deck:    python tools/3_slides/s01_deck.py       -> sessions/s01_variables_and_data_types/deck.pptx
   All decks:   for s in tools/3_slides/s*_deck.py; do python "$s"; done
   Template:    python tools/3_slides/presentation_template.py   -> course_home/presentation_template.pptx
 
 RENDER (PDF with the real fonts, plus page images and a contact sheet)
-  python tools/3_slides/ppt_maker/ppt-maker/scripts/render.py sessions/s01_hello_python/deck.pptx --dpi 80
+  python tools/3_slides/ppt_maker/ppt-maker/scripts/render.py sessions/s01_variables_and_data_types/deck.pptx --dpi 80
   The page images go to a *_render/ folder next to the deck. It is gitignored.
 
 CHECK

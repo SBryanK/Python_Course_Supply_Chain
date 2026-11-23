@@ -3,8 +3,8 @@
 For every session it writes
   sessions/<folder>/student.ipynb            (what she gets, no outputs)
   teacher_only/sessions/<folder>/solution.ipynb  (answers, with outputs)
-then runs both in a fresh kernel. Drive cells are swapped for local paths during the
-test run only; the saved files keep the Drive cells.
+then runs both in a fresh kernel. The relative data and work paths are swapped for absolute
+local paths during the test run only; the saved files keep the relative paths.
 
 Run:  python tools/2_notebooks/build.py [s01 s02 ...]
 """
@@ -27,7 +27,7 @@ import nbkit  # noqa: E402
 WORK = Path(os.environ.get("TEST_WORK", Path(tempfile.gettempdir()) / "pysc_work"))
 LOCAL_DATA = str(ROOT / "data" / "online_retail_ii_lesson.csv")
 BANNED = ["delve", "leverage", "seamless", "journey"]
-SESSIONS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
+SESSIONS = ["s01", "s02", "s03", "s04", "s05", "s06"]
 
 
 def local_copy(nb):
@@ -36,9 +36,7 @@ def local_copy(nb):
         if c.cell_type != "code":
             continue
         s = c.source
-        s = s.replace(nbkit.DRIVE_DATA, LOCAL_DATA).replace(nbkit.DRIVE_WORK, str(WORK) + "/")
-        s = re.sub(r"^from google\.colab import drive\s*$", "", s, flags=re.M)
-        s = re.sub(r"^drive\.mount\(.*\)\s*$", "", s, flags=re.M)
+        s = s.replace(nbkit.DATA_FILE, LOCAL_DATA).replace(nbkit.WORK_DIR, str(WORK) + "/")
         c.source = s
     return nb
 
@@ -60,7 +58,7 @@ def errors(nb):
         for o in c.get("outputs", []):
             if o.output_type == "error":
                 tags = c.metadata.get("tags", [])
-                # Colab drops cell tags when she saves, so a blank (____) also marks an exercise.
+                # Editors can drop cell tags when she saves, so a blank (____) also marks an exercise.
                 intended = "error-on-purpose" in tags or "exercise" in tags or "____" in c.source
                 found.append((i, intended, o.ename))
     return found
