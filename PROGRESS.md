@@ -19,10 +19,10 @@ Each folder in `sessions/` has `student.ipynb`, `deck.pptx`, `deck.pdf`, `handou
 
 | # | Session | Date | Folder | Status | Week folder in her repo |
 |---|---|---|---|---|---|
-| 1 | Variables, Data Types, Lists, Dicts and If-Else | Mon 23 Nov | `sessions/s01_variables_lists_if_else/` | built | week_1_python_basics |
-| 2 | Loops and Functions | Thu 26 Nov | `sessions/s02_loops_and_functions/` | built | week_1_python_basics |
-| 3 | Cleaning Data, Groupby and ABC Analysis | Mon 30 Nov | `sessions/s03_cleaning_groupby_abc/` | built | week_2_pandas_and_charts |
-| 4 | Merging Tables, Charts, SQL, Power BI and Project Plan | Thu 3 Dec | `sessions/s04_merge_charts_sql_project_plan/` | built | week_2_pandas_and_charts |
+| 1 | Variables, Data Types, Lists, Dicts and If-Else | Mon 23 Nov | `sessions/s01_variables_lists_if_else/` | released | week_1_python_basics |
+| 2 | Loops and Functions | Thu 26 Nov | `sessions/s02_loops_and_functions/` | released | week_1_python_basics |
+| 3 | Cleaning Data, Groupby and ABC Analysis | Mon 30 Nov | `sessions/s03_cleaning_groupby_abc/` | released | week_2_pandas_and_charts |
+| 4 | Merging Tables, Charts, SQL, Power BI and Project Plan | Thu 3 Dec | `sessions/s04_merge_charts_sql_project_plan/` | released | week_2_pandas_and_charts |
 | 5 | Project Work, Checks, Final Charts, GitHub and Reflection | Mon 7 Dec | `sessions/s05_project_work_charts_github/` | built | week_3_project_and_presentation |
 | 6 | Final Presentation | Thu 10 Dec | `sessions/s06_final_presentation/` | built | week_3_project_and_presentation |
 
@@ -30,7 +30,9 @@ Each folder in `sessions/` has `student.ipynb`, `deck.pptx`, `deck.pdf`, `handou
 
 She gets everything through a private repository, https://github.com/SBryanK/python-for-supply-chain, with GitHub Desktop, and runs the notebooks in VS Code on her laptop. There is no Google Drive and no Colab. The repo is a separate folder, `~/Documents/GitHub/python-for-supply-chain`, with its own history. `python tools/5_learner_repo/assemble_repo.py --week N` rebuilds it with weeks 1 to N; it copies only learner files and stops if a teacher, raw or Markdown file slips in. Release one week at a time: run it with the next N, commit, push. She clicks Fetch origin, then Pull origin.
 
-Current state: week 1 (S1, S2) released. Next: invite her as collaborator (needs her GitHub username), then release week 2 before Mon 30 Nov, week 3 before Mon 7 Dec.
+Current state: weeks 1 and 2 (S1 to S4) released; week 2 pushed 3 Dec as commit 40a5919. Next: release week 3 (S5, S6) before Mon 7 Dec.
+
+**Warning:** `assemble_repo.py` deletes everything in the learner repo except `.git`, so it erases her edited notebooks and her own files. Since she started editing (24 Nov), do not run it on the real folder. Run it with `--out` to a scratch folder, `diff -rq` against the learner repo, and copy only the new week folder in. Then `git add` that folder only, commit and push.
 
 ## Where else to look
 
