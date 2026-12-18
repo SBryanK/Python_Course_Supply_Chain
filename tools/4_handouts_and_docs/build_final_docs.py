@@ -2,6 +2,7 @@
 
   final/course_report.md   -> course_home/course_report.pdf   (through mdpdf: Word, then LibreOffice)
   final/handout_sNN.md     -> sessions/<folder>/handout.pdf for the new sessions 3 to 6 (see HANDOUTS)
+  final/supply_chain_formulas.md -> course_home/supply_chain_formulas.pdf (through mdpdf)
   final/certificate.html   -> course_home/certificate.pdf     (headless Chrome, A4 landscape)
 
 Run from the repo root:  python tools/4_handouts_and_docs/build_final_docs.py [--preview DIR]
@@ -41,11 +42,13 @@ def main():
     ap.add_argument("--preview", help="folder for a PNG preview of the certificate")
     a = ap.parse_args()
 
-    for name in ("course_report.md", "certificate.html", *HANDOUTS):
+    for name in ("course_report.md", "certificate.html", "supply_chain_formulas.md", *HANDOUTS):
         check_style(FINAL / name)
 
     report = ROOT / "course_home" / "course_report.pdf"
     md_to_pdf((FINAL / "course_report.md").read_text(), report)
+    formulas = ROOT / "course_home" / "supply_chain_formulas.pdf"
+    md_to_pdf((FINAL / "supply_chain_formulas.md").read_text(), formulas)
     handouts = []
     for name, folder in HANDOUTS.items():
         handout = ROOT / "sessions" / folder / "handout.pdf"
@@ -60,7 +63,7 @@ def main():
         png = Path(a.preview).expanduser() / "certificate_preview.png"
         chrome(["--window-size=1123,794", f"--screenshot={png}", cert_src])
         print(f"Preview: {png}")
-    for p in (report, *handouts, certificate):
+    for p in (report, formulas, *handouts, certificate):
         print(f"Wrote {p.relative_to(ROOT)}")
 
 

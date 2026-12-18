@@ -12,6 +12,8 @@ Status: `built` = made and checked, `released` = pushed to her GitHub repository
 |---|---|---|
 | Data | built | `data/online_retail_ii_lesson.csv`, `data/online_retail_ii_lesson.db` (SQLite, `orders` 4,894 + `order_lines` 105,335, from `tools/1_data/build_sqlite.py`), `data/data_description.pdf`, `data/EXPLORATION.md` |
 | Course home | built, released | `course_home/`: outline, course home, setup guide, glossary, intro_sql, sql_playground, intro_powerbi (`build_course_docs.py`; guide sources in `tools/4_handouts_and_docs/guides/`). Project guides and the presentation template are no longer released |
+| Supply chain formulas | built, in her repo folder (not pushed yet) | `course_home/supply_chain_formulas.pdf` (2 pages) from `tools/4_handouts_and_docs/final/supply_chain_formulas.md`. Safety stock, reorder point, EOQ and more, worked on product 22423; the code block was run and its numbers checked |
+| Top 10 SQL deck | built, in her repo folder (not pushed yet) | `sessions/s03_sql_basics/deck.pdf` (15 slides, reference deck, every output run on the `.db`) from `tools/3_slides/s03_sql_deck.py`. `check_decks.py` flags only the missing "Now in VS Code" slide, which does not apply |
 | Course report | released (pushed 18 Dec); local only here (.gitignore, public repo) | `course_home/course_report.pdf` (2 pages) from `tools/4_handouts_and_docs/final/course_report.md` |
 | Certificate | released (pushed 18 Dec); local only here (.gitignore, public repo) | `course_home/certificate.pdf` from `tools/4_handouts_and_docs/final/certificate.html` |
 | Laptop setup | done | `course_home/setup_guide.pdf`: GitHub account, GitHub Desktop, Python 3.12, VS Code with the Python and Jupyter extensions, libraries |

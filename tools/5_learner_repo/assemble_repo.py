@@ -26,7 +26,8 @@ RELEASE = {
     "s06_cleaning_abc_charts": (3, "week_3_numpy_and_pandas", "s6_cleaning_abc_charts"),
 }
 COURSE_HOME = ["course_outline.pdf", "course_home.docx", "setup_guide.pdf", "glossary.pdf",
-               "intro_sql.pdf", "sql_playground.pdf", "intro_powerbi.pdf", "course_report.pdf", "certificate.pdf"]
+               "intro_sql.pdf", "sql_playground.pdf", "intro_powerbi.pdf", "supply_chain_formulas.pdf",
+               "course_report.pdf", "certificate.pdf"]
 FORBIDDEN = ("solution", "teacher", "answer", "exit_ticket", "deck.pptx", "fact_check", ".xlsx", ".zip", ".md")
 
 README = """# Python for Supply Chain
@@ -43,7 +44,7 @@ Notebooks and handouts for the course. The course ended on 18 December 2026, and
 
 | Folder | What it holds |
 |---|---|
-| `course_home/` | Course outline, setup guide, glossary, SQL guides, course report and certificate |
+| `course_home/` | Course outline, setup guide, glossary, SQL guides, supply chain formulas, course report and certificate |
 | `data/` | The lesson data as a CSV file (pandas) and a SQLite database (SQL), and their description |
 | `work/` | Your own files from Session 6. They stay on your laptop |
 | `week_1_python_basics/` | Sessions 1 and 2: Python basics, loops and functions |

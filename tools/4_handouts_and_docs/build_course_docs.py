@@ -215,7 +215,7 @@ def course_home():
               "Each exercise shows the expected answer, so you can check your work. The handout in the same folder is a one-page summary.", size=9.5)
     heading(doc, "What to do now")
     para(doc, "Finish Sessions 3 to 6 in order (Week 2, then Week 3). Then read course_report for the next steps and free courses. "
-              "Optional: intro_powerbi and sql_playground.", size=9.5)
+              "Then try supply_chain_formulas. Optional: intro_powerbi and sql_playground.", size=9.5)
     heading(doc, "Your own files")
     para(doc, "In Session 6 you save your clean table in the work folder of the repository: sales_clean.csv.", size=9.5)
     heading(doc, "Data credit")
