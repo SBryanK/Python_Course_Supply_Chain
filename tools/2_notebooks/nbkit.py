@@ -15,6 +15,7 @@ import nbformat as nbf
 ROOT_MARK = "Python for Supply Chain"
 # The notebooks sit in week_N/sNN_name/, two folders below the repository root.
 DATA_FILE = "../../data/online_retail_ii_lesson.csv"
+DB_FILE = "../../data/online_retail_ii_lesson.db"   # Week 2 (SQL), built by tools/1_data/build_sqlite.py
 WORK_DIR = "../../work/"
 
 

@@ -116,12 +116,13 @@ TOP = 1.45         # first content row under the title
 WHITE = "FFFFFF"
 MID = M + CW / 2   # horizontal centre of the content area
 
-NAMES = ["Variables, Lists and Rules", "Loops and Functions", "Cleaning, Groupby and ABC",
-         "Merge, Charts, SQL and Plan", "Project, Charts and GitHub", "Final Presentation"]
-DATES = ["Mon 23 Nov", "Thu 26 Nov", "Mon 30 Nov", "Thu 3 Dec", "Mon 7 Dec", "Thu 10 Dec"]
+# Sessions 3 to 6 changed on 18 Dec 2026 (Week 2 SQL, Week 3 NumPy and pandas). Their old decks are not released.
+NAMES = ["Variables, Lists and Rules", "Loops and Functions", "SQL Basics",
+         "SQL Groups and Joins", "NumPy and pandas Basics", "Cleaning, ABC and Charts"]
+DATES = ["Mon 23 Nov", "Thu 26 Nov", "Week 2", "Week 2", "Week 3", "Week 3"]
 QUESTIONS = ["What is a line worth, and which are big?", "Can one rule label every line?",
-             "What is clean data, and who are the stars?", "How do numbers talk, and what is your plan?",
-             "Are your numbers checked and on GitHub?", "Explain it like an analyst"]
+             "What is in our order system?", "Which countries and months bring the most?",
+             "Can we do the whole column at once?", "Which products bring most of the money?"]
 
 
 def cols(n, gap=0.3, w=CW, x=M):

@@ -22,7 +22,7 @@ from content_a import ALL_A  # noqa: E402
 from mdpdf import md_to_pdf  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "5_learner_repo"))
-from assemble_repo import WEEKS  # noqa: E402
+from assemble_repo import RELEASE  # noqa: E402
 from content_b import ALL_B  # noqa: E402
 
 import exercises  # noqa: E402
@@ -51,45 +51,44 @@ def to_pdf(doc, out_docx, out_pdf=None):
             shutil.copy(Path(tmp) / (Path(out_docx).stem + ".pdf"), out_pdf)
 
 
-# One row per lesson: date, time line, title, topics, question, extra lines (prepare, deadline, note)
+# One row per lesson: number, date, title, topics, question, extra lines
 LESSONS = [
-    ("1", "23 November 2026", "Variables, Data Types, Lists, Dicts and If-Else",
+    ("1", "23 November 2026 (class)", "Variables, Data Types, Lists, Dicts and If-Else",
      ["print, variables, numbers, text, rounding and f-strings", "Reading an error message from the last line",
       "Lists, counting from 0, and len, sum, min, max", "Dictionaries (a product card), comparisons and if / elif / else"],
      "What is one order line worth, and which order lines are big?",
      ["Prepare: set up your laptop with the setup guide (GitHub account, GitHub Desktop, Python, VS Code)."]),
-    ("2", "26 November 2026", "Loops and Functions",
+    ("2", "26 November 2026 (class)", "Loops and Functions",
      ["for loops", "Functions and return", "Looping over real order lines", "Reading a traceback from the bottom"],
-     "Can one rule label every order line?",
-     ["Prepare: check that pandas works (the last exercise of the notebook)."]),
-    ("3", "30 November 2026", "Cleaning Data, Groupby and ABC Analysis",
-     ["Load a real CSV file with pandas: head, shape, info, isna", "Rename columns, filter rows, add revenue and month",
-      "The cleaning log, the giant cancelled order, and saving sales_clean.csv",
-      "groupby, sort, running total (cumsum), and ABC analysis with a function"],
-     "What does clean data look like, and which products bring most of the money?",
-     ["Assessment: cold test, 20 minutes, notes allowed."]),
-    ("4", "3 December 2026", "Merging Tables, Charts, SQL, Power BI and Project Plan",
-     ["merge, and checking row counts before and after", "Bar and line charts with matplotlib, and titles that say the finding",
-      "A taste of SQL next to pandas, and a Power BI demo", "What makes a good question, and your project plan"],
-     "How do we show the finding so a manager gets it in five seconds, and what will your project ask?",
-     ["Handed out: case hunt (due Session 5).", "Deadline: project plan.", "Resource: sql-practice.com."]),
-    ("5", "7 December 2026", "Project Work, Checks, Final Charts, GitHub and Reflection",
-     ["Case hunt talk (2 minutes)", "Project work and checking one number a second way",
-      "Final charts and the finding in three sentences", "GitHub: your project, README and data credit, plus starting your slides"],
-     "Can you check your numbers and say your finding in three sentences?",
-     ["Deadline: case hunt and project on GitHub.", "Handed out: reflection (due before Session 6)."]),
-    ("6", "10 December 2026", "Final Presentation",
-     ["Your 5-minute presentation", "Questions and feedback", "Reflection review", "Keep, stop, start"],
-     "Can you explain it like an analyst?",
-     ["Deadline: reflection (before the session) and presentation."]),
+     "Can one rule label every order line?", []),
+    ("3", "18 December 2026 (class, first part)", "SQL Basics",
+     ["A database with two tables: orders and order_lines", "SELECT, FROM, LIMIT, COUNT and a new column with AS",
+      "WHERE, text in quotes, LIKE for cancelled orders, ORDER BY", "SUM, AVG, MIN, MAX and COUNT(DISTINCT)"],
+     "What is in our order system, and which order lines are the biggest?",
+     ["Finish the rest at home."]),
+    ("4", "Self-study", "SQL Groups and Joins",
+     ["GROUP BY: one row per country or product", "HAVING: filter the groups", "JOIN: link order_lines to orders",
+      "Revenue by country and by month"],
+     "Which countries and months bring the most revenue?", []),
+    ("5", "18 December 2026 (class)", "NumPy and pandas Basics",
+     ["NumPy arrays: one calculation on many numbers", "Masks and np.where instead of a loop",
+      "pandas: load the CSV, head, shape, info, filter and new columns", "groupby, and comparing a pandas answer with SQL"],
+     "Can we do the whole column at once?", []),
+    ("6", "Self-study", "Cleaning, ABC Analysis and Charts",
+     ["The cleaning log and saving sales_clean.csv", "groupby, running total and ABC analysis",
+      "merge, and checking row counts before and after", "Bar and line charts with a title that says the finding"],
+     "Which products bring most of the money, and how do we show it?", []),
 ]
+WEEK_OF = {"1": "1", "2": "1", "3": "2", "4": "2", "5": "3", "6": "3"}
 TIME_LINE = "20:00 to 21:00 WIB (21:00 to 22:00 SGT)"
 READING = [
     "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licence: CC BY 4.0.",
     "Python 3.12, VS Code and GitHub Desktop, the free tools we use (see setup_guide in course_home).",
-    "sql-practice.com, free SQL practice (Session 4).",
-    "Handouts and glossary in your course folder (course_home).",
+    "sqlbolt.com and sql-practice.com, free SQL practice (Week 2).",
+    "Handouts and glossary in your course folder (course_home and each session folder).",
+    "course_report in course_home: what to learn next, with free courses.",
 ]
+GUIDES = ["setup_guide", "glossary", "intro_sql", "sql_playground", "intro_powerbi"]
 
 
 def _cell_lines(cell, lines, size=9):
@@ -128,9 +127,9 @@ def _schedule_table(doc):
         for j, c in enumerate(cells):
             c.width = Cm(widths[j])
             set_cell_borders(c)
-        _cell_lines(cells[0], [(no, False, False)])
+        _cell_lines(cells[0], [(f"{no} / W{WEEK_OF[no]}", False, False)])
         cells[0].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
-        _cell_lines(cells[1], [(date, False, False), (TIME_LINE, False, False)])
+        _cell_lines(cells[1], [(date, False, False)] + ([(TIME_LINE, False, False)] if "class" in date else []))
         body = [(title, True, False)] + [(x, False, True) for x in topics] + [("Question: " + question, False, False)]
         body += [(x, False, False) for x in extra]
         _cell_lines(cells[2], body)
@@ -150,9 +149,9 @@ def outline():
     doc = new_doc()
     para(doc, "Course Outline", size=16, bold=True, after=6).alignment = WD_ALIGN_PARAGRAPH.CENTER
     head = [("Course Title", "Python for Supply Chain"),
-            ("Class Date", "From 23/11/2026 To 10/12/2026"),
-            ("Class Time", "Mon and Thu, 20:00 to 21:00 WIB (21:00 to 22:00 SGT)"),
-            ("Mode", "Online, one to one, 6 sessions, VS Code on your laptop"),
+            ("Class Date", "From 23/11/2026 To 18/12/2026"),
+            ("Class Time", "20:00 to 21:00 WIB (21:00 to 22:00 SGT)"),
+            ("Mode", "Online, one to one, 3 weeks, 6 session notebooks (3 in class, 3 self-study), VS Code on your laptop"),
             ("Level", "Beginner. No coding experience needed.")]
     for k, v in head:
         p = para(doc, after=1)
@@ -163,21 +162,21 @@ def outline():
     para(doc, "Excel is great, until a file is too big, the steps repeat every week, or you need to show exactly what you did. "
               "Python helps with all three. This course gives you just enough Python to be useful in supply chain work.",
          size=10, after=4)
-    para(doc, "You start from zero and work with real sales data from a UK online gift shop. You clean the data, find which "
-              "products matter, show it in clear charts, and present one finding in 5 minutes. Each session has one business "
-              "question, and you type the code yourself.", size=10, after=4)
+    para(doc, "You start from zero and work with real sales data from a UK online gift shop. Week 1 is Python basics. "
+              "Week 2 is SQL: you ask a database questions. Week 3 is NumPy and pandas: you clean the data, find which "
+              "products matter and show it in clear charts. Each session has one business question, and you type the code yourself.",
+         size=10, after=4)
     _heading(doc, "Course Objectives")
-    for i, o in enumerate(["Read and fix common Python errors.", "Load, check and clean a real CSV file with pandas.",
-                           "Summarise data with groupby and sort products with ABC analysis.",
-                           "Make clear charts with matplotlib and seaborn.",
-                           "Present a finding in 5 minutes, answer first."], 1):
+    for i, o in enumerate(["Read and fix common Python and SQL errors.",
+                           "Ask a database questions with SELECT, WHERE, GROUP BY and JOIN.",
+                           "Calculate on a whole column at once with NumPy and pandas.",
+                           "Load, check and clean a real CSV file, and sort products with ABC analysis.",
+                           "Make clear charts with a title that says the finding."], 1):
         p = para(doc, f"{i}. {o}", size=10, after=1)
         p.paragraph_format.left_indent = Cm(0.8)
     _heading(doc, "Assessment")
-    table(doc, [["Assessment Components", "Weightage"], ["Class participation and daily recall", "20%"], ["Cold test (Session 3)", "15%"],
-                ["Project", "30%"], ["Final presentation (Session 6)", "20%"], ["Self-reflection", "15%"], ["Total", "100%"]],
-          [12.0, 5.0], size=10)
-    para(doc, "This course is not graded. The weights show what matters most.", size=9.5, italic=True, before=3, after=4)
+    para(doc, "This course is not graded and has no final project. Each notebook has exercises with the expected answer, "
+              "so you can check your own work. A certificate of completion is in course_home.", size=10, after=4)
     _heading(doc, "Schedule and Outline")
     _schedule_table(doc)
     _heading(doc, "General Guide & Reading")
@@ -187,10 +186,9 @@ def outline():
         p.paragraph_format.first_line_indent = Cm(-0.5)
     para(doc, "How to use the course:", size=9.5, bold=True, before=3, after=1)
     for line in ["Course home: one page with the schedule and where your files are. Open it first.",
-                 "Everything is in your GitHub repository. Each week, open GitHub Desktop and click Fetch origin, then Pull origin.",
+                 "Everything is in your GitHub repository. To get the newest files, open GitHub Desktop and click Fetch origin, then Pull origin.",
                  "Open each notebook in VS Code and run the cells from the top, in order. The files you make are saved in the work folder.",
-                 "Daily recall: three short questions a day between sessions. Answer from memory first, then check.",
-                 "Help: write down what is unclear at the end of each session and bring it to the next one."]:
+                 "Stuck? Read the last line of the error first, then compare with the handout and the expected answer."]:
         p = para(doc, "\u2022  " + line, size=9.5, after=1)
         p.paragraph_format.left_indent = Cm(0.8)
         p.paragraph_format.first_line_indent = Cm(-0.4)
@@ -206,19 +204,20 @@ def course_home():
     para(doc, "Open this page first. Everything is in your GitHub repository python-for-supply-chain. Each week, open GitHub Desktop, click Fetch origin, then Pull origin.", size=10, after=4)
     heading(doc, "Schedule (20:00 to 21:00 WIB, 21:00 to 22:00 SGT)")
     rows = [["#", "Date", "Topic", "Folder"]]
+    folders = {}
+    for folder, (week, week_folder, notebook) in RELEASE.items():
+        folders[folder[1:3].lstrip("0")] = f"{week_folder}/{folder}"
     for no, date, title, *_ in LESSONS:
-        rows.append([no, date.rsplit(" ", 1)[0], title, WEEKS[int(no)]])
-    table(doc, rows, [0.9, 2.6, 6.0, 7.5], size=9)
-    heading(doc, "How a session works")
-    para(doc, "Each session has two blocks with a short break. You type the code yourself. Open the notebook from its week folder in VS Code.", size=9.5)
-    heading(doc, "Daily recall")
-    para(doc, "Between sessions, answer three short questions a day from the recall file. Answer from memory, then check the answers at the end.", size=9.5)
-    heading(doc, "Case hunt")
-    para(doc, "Handed out in Session 4, due in Session 5. Find one real supply chain case and answer five points on one page. Use case_hunt_template.", size=9.5)
-    heading(doc, "Your project")
-    para(doc, "Plan it in Session 4, work on it and publish it on GitHub in Session 5, present it in Session 6. Files: project_plan, github_guide, presentation_guide, presentation_template.", size=9.5)
+        rows.append([no, date, title, folders[no]])
+    table(doc, rows, [0.9, 3.6, 5.2, 7.3], size=9)
+    heading(doc, "How to work through a notebook")
+    para(doc, "Open the notebook from its week folder in VS Code and run the cells from the top, in order. Type the code yourself. "
+              "Each exercise shows the expected answer, so you can check your work. The handout in the same folder is a one-page summary.", size=9.5)
+    heading(doc, "What to do now")
+    para(doc, "Finish Sessions 3 to 6 in order (Week 2, then Week 3). Then read course_report for the next steps and free courses. "
+              "Optional: intro_powerbi and sql_playground.", size=9.5)
     heading(doc, "Your own files")
-    para(doc, "From Session 3 you save your files in the work folder of the repository: sales_clean.csv, cancellations.csv and product_value.csv.", size=9.5)
+    para(doc, "In Session 6 you save your clean table in the work folder of the repository: sales_clean.csv.", size=9.5)
     heading(doc, "Data credit")
     para(doc, CITE, size=9)
     return doc
@@ -289,7 +288,10 @@ Cek 10 menit sebelum Sesi 1: akun GitHub, GitHub Desktop, Python 3.12, VS Code d
     # Data README
     D = f"""# Lesson data
 
-`online_retail_ii_lesson.csv` is the teaching file. It is not cleaned: cleaning is the learner's work in Session 3.
+Two files hold the same raw rows. Neither is cleaned: cleaning is your work in Session 6.
+
+- `online_retail_ii_lesson.csv`: one table, used with pandas in Week 3.
+- `online_retail_ii_lesson.db`: a SQLite database, used with SQL in Week 2. It splits the rows into two tables: `orders` (4,894 rows: invoice, invoice_date, customer_id, country) and `order_lines` (105,335 rows: invoice, stock_code, description, quantity, price). For the 16 invoices with two timestamps, `orders` keeps the first one.
 
 **Source.** {CITE} The file is an adaptation of the dataset and stays under CC BY 4.0.
 
@@ -320,8 +322,8 @@ Cek 10 menit sebelum Sesi 1: akun GitHub, GitHub Desktop, Python 3.12, VS Code d
 
 def guides():
     """The learner guides are written in Markdown (guides/*.md) and delivered as PDF in course_home/."""
-    for src in sorted((HERE / "guides").glob("*.md")):
-        md_to_pdf(src.read_text(), ROOT / "course_home" / (src.stem + ".pdf"))
+    for name in GUIDES:
+        md_to_pdf((HERE / "guides" / f"{name}.md").read_text(), ROOT / "course_home" / f"{name}.pdf")
 
 
 if __name__ == "__main__":

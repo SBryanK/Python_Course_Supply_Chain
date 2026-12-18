@@ -14,40 +14,50 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-WEEKS = {1: "week_1_python_basics", 2: "week_1_python_basics",
-         3: "week_2_pandas_and_charts", 4: "week_2_pandas_and_charts",
-         5: "week_3_project_and_presentation", 6: "week_3_project_and_presentation"}
-# Notebook names exactly as the slides say them.
-NOTEBOOKS = {1: "s1_variables_lists_if_else", 2: "s2_loops_functions", 3: "s3_cleaning_groupby_abc",
-             4: "s4_merge_charts_sql_plan", 5: "s5_project_charts_github", 6: "s6_final_presentation"}
-COURSE_HOME = ["course_outline.pdf", "course_home.docx", "setup_guide.pdf", "glossary.pdf", "case_hunt_template.pdf",
-               "reflection_template.pdf", "project_plan.pdf", "presentation_guide.pdf", "presentation_scoring.pdf",
-               "intro_sql.pdf", "sql_playground.pdf", "intro_powerbi.pdf", "github_guide.pdf",
-               "presentation_template.pptx"]
+# Build folder in sessions/ -> (week number, week folder, notebook name as the slides say it).
+# Restructured on 18 Dec 2026: Week 2 is SQL, Week 3 is NumPy and pandas, no project. The old pandas sessions
+# (s03_cleaning_groupby_abc, s04_merge_charts_sql_project_plan) and the project sessions are never released.
+RELEASE = {
+    "s01_variables_lists_if_else": (1, "week_1_python_basics", "s1_variables_lists_if_else"),
+    "s02_loops_and_functions": (1, "week_1_python_basics", "s2_loops_functions"),
+    "s03_sql_basics": (2, "week_2_sql", "s3_sql_basics"),
+    "s04_sql_groups_joins": (2, "week_2_sql", "s4_sql_groups_joins"),
+    "s05_numpy_pandas_basics": (3, "week_3_numpy_and_pandas", "s5_numpy_pandas_basics"),
+    "s06_cleaning_abc_charts": (3, "week_3_numpy_and_pandas", "s6_cleaning_abc_charts"),
+}
+COURSE_HOME = ["course_outline.pdf", "course_home.docx", "setup_guide.pdf", "glossary.pdf",
+               "intro_sql.pdf", "sql_playground.pdf", "intro_powerbi.pdf", "course_report.pdf", "certificate.pdf"]
 FORBIDDEN = ("solution", "teacher", "answer", "exit_ticket", "deck.pptx", "fact_check", ".xlsx", ".zip", ".md")
 
 README = """# Python for Supply Chain
 
-Notebooks, slides and handouts for the course. A new week appears here before it starts.
+Notebooks and handouts for the course. The course ended on 18 December 2026, and everything is here.
 
 ## Start here
 
-Open `course_home/setup_guide.pdf` and set up your laptop once. It takes about 30 minutes.
+- New laptop? Open `course_home/setup_guide.pdf` and set it up once. It takes about 30 minutes.
+- What next? Open `course_home/course_report.pdf`: what we covered, a plan for the next 8 weeks, and free courses.
+- Your certificate is `course_home/certificate.pdf`.
 
 ## What is in each folder
 
 | Folder | What it holds |
 |---|---|
-| `course_home/` | Course outline, setup guide, glossary, templates and guides |
-| `data/` | The lesson data file and its description |
-| `work/` | Your own files from Session 3 on. They stay on your laptop |
-| `week_1_...` to `week_3_...` | One folder per session: notebook, slides (PDF), handout, recall questions |
+| `course_home/` | Course outline, setup guide, glossary, SQL guides, course report and certificate |
+| `data/` | The lesson data as a CSV file (pandas) and a SQLite database (SQL), and their description |
+| `work/` | Your own files from Session 6. They stay on your laptop |
+| `week_1_python_basics/` | Sessions 1 and 2: Python basics, loops and functions |
+| `week_2_sql/` | Sessions 3 and 4: SQL basics, then groups and joins |
+| `week_3_numpy_and_pandas/` | Sessions 5 and 6: NumPy and pandas, then cleaning, ABC analysis and charts |
 
-## Get the new files each week
+Each session folder has the notebook and a one-page handout. Sessions 1 and 2 also have slides (`deck.pdf`) and recall questions.
+Work through Sessions 3 to 6 in order: each exercise shows the expected answer, so you can check yourself.
+
+## Get the newest files
 
 1. Open GitHub Desktop and choose this repository.
 2. Click **Fetch origin**. If the button then says **Pull origin**, click it.
-3. The new week folder is now on your laptop. Open the folder in VS Code.
+3. The new files are now on your laptop. Open the folder in VS Code.
 
 ## Run a notebook
 
@@ -82,21 +92,21 @@ def main():
         shutil.copy(ROOT / "course_home" / name, home)
     data = out / "data"
     data.mkdir()
-    for name in ("online_retail_ii_lesson.csv", "data_description.pdf"):
+    for name in ("online_retail_ii_lesson.csv", "online_retail_ii_lesson.db", "data_description.pdf"):
         shutil.copy(ROOT / "data" / name, data)
     (out / "work").mkdir()
     (out / "work" / ".gitkeep").touch()
 
-    released = sorted(WEEKS[n] for n in WEEKS if int(WEEKS[n][5]) <= a.week)
-    for session in sorted((ROOT / "sessions").iterdir()):
-        n = int(session.name[1:3])
-        if WEEKS[n] not in released:
+    for folder, (week, week_folder, notebook) in RELEASE.items():
+        if week > a.week:
             continue
-        dst = out / WEEKS[n] / session.name
+        session = ROOT / "sessions" / folder
+        dst = out / week_folder / folder
         dst.mkdir(parents=True, exist_ok=True)
-        shutil.copy(session / "student.ipynb", dst / f"{NOTEBOOKS[n]}.ipynb")
+        shutil.copy(session / "student.ipynb", dst / f"{notebook}.ipynb")
         for name in ("deck.pdf", "handout.pdf", "recall.pdf"):
-            shutil.copy(session / name, dst)
+            if (session / name).exists():      # Sessions 3 to 6 have a handout only
+                shutil.copy(session / name, dst)
 
     (out / "README.md").write_text(README)
     (out / ".gitignore").write_text(GITIGNORE)

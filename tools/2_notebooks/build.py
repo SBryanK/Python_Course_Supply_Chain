@@ -26,8 +26,11 @@ import nbkit  # noqa: E402
 
 WORK = Path(os.environ.get("TEST_WORK", Path(tempfile.gettempdir()) / "pysc_work"))
 LOCAL_DATA = str(ROOT / "data" / "online_retail_ii_lesson.csv")
+LOCAL_DB = str(ROOT / "data" / "online_retail_ii_lesson.db")
 BANNED = ["delve", "leverage", "seamless", "journey"]
-SESSIONS = ["s01", "s02", "s03", "s04", "s05", "s06"]
+# Course as finished on 18 Dec 2026: week 1 Python basics, week 2 SQL, week 3 NumPy and pandas.
+# The old s03 to s06 (pandas first, then a project) still build by name but are not released.
+SESSIONS = ["s01", "s02", "s03_sql", "s04_sql", "s05_final", "s06_pandas"]
 
 
 def local_copy(nb):
@@ -36,7 +39,7 @@ def local_copy(nb):
         if c.cell_type != "code":
             continue
         s = c.source
-        s = s.replace(nbkit.DATA_FILE, LOCAL_DATA).replace(nbkit.WORK_DIR, str(WORK) + "/")
+        s = s.replace(nbkit.DATA_FILE, LOCAL_DATA).replace(nbkit.DB_FILE, LOCAL_DB).replace(nbkit.WORK_DIR, str(WORK) + "/")
         c.source = s
     return nb
 

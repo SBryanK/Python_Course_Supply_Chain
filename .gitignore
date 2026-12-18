@@ -29,3 +29,10 @@ tools/3_slides/ppt_maker/ppt-maker/assets/images/
 
 # Teacher-only files: solutions, answer keys, review, tracker with learner scores (repo is public)
 teacher_only/
+
+# Personal end-of-course documents with the learner's name (repo is public). Rebuild with
+# tools/4_handouts_and_docs/build_final_docs.py; the sources stay local only.
+course_home/certificate.pdf
+course_home/course_report.pdf
+tools/4_handouts_and_docs/final/course_report.md
+tools/4_handouts_and_docs/final/certificate.html

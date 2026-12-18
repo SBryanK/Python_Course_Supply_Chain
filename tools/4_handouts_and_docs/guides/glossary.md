@@ -18,6 +18,17 @@ English words used in this course, with a short meaning in Bahasa Indonesia.
 | function | Aturan buatan sendiri yang bisa dipakai berulang |
 | return | Mengembalikan jawaban dari function |
 | traceback | Daftar langkah sebelum error, dibaca dari bawah |
+| SQL | Bahasa untuk bertanya ke database |
+| database | Tempat menyimpan banyak tabel yang saling terhubung |
+| table | Satu tabel di database, seperti satu sheet Excel |
+| query | Satu pertanyaan dalam SQL, misalnya SELECT ... FROM ... |
+| WHERE | Mengambil hanya baris yang cocok, seperti filter di Excel |
+| GROUP BY | Satu baris per kelompok, seperti PivotTable |
+| JOIN | Menghubungkan dua tabel lewat kolom yang sama, seperti VLOOKUP |
+| NULL | Nilai kosong di SQL |
+| NumPy | Tools untuk menghitung banyak angka sekaligus |
+| array | Daftar angka di NumPy, dihitung sekaligus tanpa loop |
+| mask | Daftar True dan False untuk memilih baris |
 | pandas | Tools untuk bekerja dengan tabel di Python |
 | DataFrame | Tabel di pandas, seperti satu sheet Excel |
 | CSV | File teks berisi tabel, dipisah koma |
